@@ -1,0 +1,27 @@
+<section class="ds-ticket" aria-label="Package payment">
+  {% with account=enquiry.payment_account %}
+  {% if account %}
+    <p class="ds-eyebrow">YOUR APPROVED BOOKING</p>
+    <h3>Package payment</h3>
+    <p><strong>Approved total: ₹{{ account.final_amount }}</strong><br>{{ account.get_payment_status_display }} · {{ account.get_status_display }}</p>
+    {% if account.verified or account.amount_paid %}
+      <p>Paid online ₹{{ account.amount_paid }}<br><strong>Due to Provider ₹{{ account.due_to_provider }}</strong></p>
+      <a class="ds-button" href="{% url 'payment_summary' account.pk %}">Booking & receipt →</a>
+    {% elif account.status == 'pending' %}
+      <div class="ds-tags"><span>Pay 10% Advance · ₹{{ account.platform_amount }}</span><span>Pay Full Amount · ₹{{ account.final_amount }}</span></div>
+      <p>With the advance, pay ₹{{ account.provider_amount }} directly to your provider under the booking terms. With full payment, your balance is ₹0.</p>
+      <a class="ds-button" href="{% url 'payment_summary' account.pk %}">Review booking & pay →</a>
+      <p class="ds-caption">Review the summary, complete billing details, then choose your payment option.</p>
+    {% else %}
+      <a class="ds-button" href="{% url 'payment_summary' account.pk %}">View booking status →</a>
+    {% endif %}
+  {% else %}
+    <p class="ds-eyebrow">YOUR PAYMENT OPTIONS</p>
+    <h3>Payment after provider approval</h3>
+    <div class="ds-tags"><span>Pay 10% Advance</span><span>Pay Full Amount</span></div>
+    <p>Your provider must confirm the final price, travel services and requested guide before payment opens.</p>
+    <p>With a 10% advance, the remaining 90% is <strong>Due to Provider</strong>. With full payment, your balance is ₹0.</p>
+    <p class="ds-caption">No payment has been taken. When the quote is approved, a “Review booking & pay” button appears here and in My package requests.</p>
+  {% endif %}
+  {% endwith %}
+</section>

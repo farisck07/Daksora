@@ -1,0 +1,26 @@
+{% extends 'account/base.html' %}
+{% block title %}{{ enquiry.short_reference }} · Daksora{% endblock %}
+{% block crumb %}Package requests{% endblock %}
+{% block account_content %}
+<section class="pa-travel-content">
+  <a class="ds-text-link" href="{% url 'package_requests' %}">← My package requests</a>
+  <p class="ds-eyebrow">{{ enquiry.short_reference }} · {{ enquiry.get_status_display }}</p><h1>{{ quote.package_name }}</h1>
+  <div class="ds-package-layout"><div>
+    {% include 'travel/package_payment.html' %}
+    <div class="ds-ticket">
+      <h3>{{ quote.start_date }} → {{ quote.end_date }}</h3>
+      <p>{{ quote.travellers }} travellers · {{ quote.duration_days }} days · {{ quote.nights }} nights</p>
+      <p><strong>Pickup:</strong> {{ quote.pickup }}<br><strong>Drop-off:</strong> {{ quote.dropoff }}</p>
+      <h3>Guide setup</h3>
+      {% if quote.guide %}
+        <p>{{ quote.guide.name }}<br>{{ quote.language }} · Days {{ quote.guided_days|join:', ' }}<br>₹{{ quote.guide.daily_rate|floatformat:0 }} per guiding day / group</p>
+        {% if enquiry.payment_account %}<p><strong>Confirmed guide:</strong> {{ enquiry.payment_account.details.guide_name }}. See the approved booking terms below.</p>{% else %}<p>Guide identity, meeting time and availability are awaiting operator confirmation.</p>{% endif %}
+      {% else %}<p>Self-guided · no guide service requested.</p>{% endif %}
+      {% if enquiry.notes %}<h3>Your preferences</h3><p>{{ enquiry.notes|linebreaksbr }}</p>{% endif %}
+    </div>
+    <div class="ds-ticket ds-response"><h3>Operator response</h3><p>{{ enquiry.operator_response|default:'No operator response yet. Your request is saved for review.'|linebreaksbr }}</p></div>
+    <h2>Saved itinerary</h2>
+    {% for day in quote.itinerary %}<div class="ds-room"><p class="ds-eyebrow">DAY {{ day.day }}</p><h3>{{ day.title }}</h3><p>{{ day.route }}</p>{% for stop in day.stops %}<p>• {{ stop.name }}</p>{% endfor %}</div>{% endfor %}
+  </div><aside class="ds-quote-panel">{% include 'travel/package_cost.html' %}<p class="ds-caption">This is the estimate saved when you requested the package. {{ quote.exclusions }}</p></aside></div>
+</section>
+{% endblock %}

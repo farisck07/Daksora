@@ -1,0 +1,453 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Privacy Settings - Daksora{% endblock %}
+
+{% block content %}
+
+<div class="alerts-page">
+
+    <div class="alerts-hero">
+        <h1>Privacy & Security</h1>
+        <p>Manage account privacy, security preferences and personal data settings.</p>
+    </div>
+
+    <form method="POST" class="alerts-box">
+        {% csrf_token %}
+
+        <label class="alert-card {% if profile.profile_visibility %}active{% endif %}">
+            <div class="alert-left">
+                <div class="alert-icon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+
+                <div class="alert-content">
+                    <h3>Profile Visibility</h3>
+                    <p>Allow others to see your profile details.</p>
+                </div>
+            </div>
+
+            <input type="checkbox"
+                   name="profile_visibility"
+                   {% if profile.profile_visibility %}checked{% endif %}
+                   hidden>
+
+            <button class="alert-toggle" type="button">
+                <span></span>
+            </button>
+        </label>
+
+        <label class="alert-card {% if profile.show_booking_history %}active{% endif %}">
+            <div class="alert-left">
+                <div class="alert-icon">
+                    <i class="fas fa-clock-rotate-left"></i>
+                </div>
+
+                <div class="alert-content">
+                    <h3>Booking History</h3>
+                    <p>Show booking activity inside your account.</p>
+                </div>
+            </div>
+
+            <input type="checkbox"
+                   name="show_booking_history"
+                   {% if profile.show_booking_history %}checked{% endif %}
+                   hidden>
+
+            <button class="alert-toggle" type="button">
+                <span></span>
+            </button>
+        </label>
+
+        <label class="alert-card {% if profile.allow_email_contact %}active{% endif %}">
+            <div class="alert-left">
+                <div class="alert-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+
+                <div class="alert-content">
+                    <h3>Email Contact</h3>
+                    <p>Allow Daksora to contact you via email.</p>
+                </div>
+            </div>
+
+            <input type="checkbox"
+                   name="allow_email_contact"
+                   {% if profile.allow_email_contact %}checked{% endif %}
+                   hidden>
+
+            <button class="alert-toggle" type="button">
+                <span></span>
+            </button>
+        </label>
+
+        <label class="alert-card {% if profile.login_alerts %}active{% endif %}">
+            <div class="alert-left">
+                <div class="alert-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+
+                <div class="alert-content">
+                    <h3>Login Alerts</h3>
+                    <p>Receive alerts when your account logs in.</p>
+                </div>
+            </div>
+
+            <input type="checkbox"
+                   name="login_alerts"
+                   {% if profile.login_alerts %}checked{% endif %}
+                   hidden>
+
+            <button class="alert-toggle" type="button">
+                <span></span>
+            </button>
+        </label>
+
+        <label class="alert-card {% if profile.two_step_verification %}active{% endif %}">
+            <div class="alert-left">
+                <div class="alert-icon">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+
+                <div class="alert-content">
+                    <h3>Two-Step Verification</h3>
+                    <p>Add OTP verification for stronger account security.</p>
+                </div>
+            </div>
+
+            <input type="checkbox"
+                   name="two_step_verification"
+                   {% if profile.two_step_verification %}checked{% endif %}
+                   hidden>
+
+            <button class="alert-toggle" type="button">
+                <span></span>
+            </button>
+        </label>
+
+        <label class="alert-card {% if profile.hide_email %}active{% endif %}">
+            <div class="alert-left">
+                <div class="alert-icon">
+                    <i class="fas fa-eye-slash"></i>
+                </div>
+
+                <div class="alert-content">
+                    <h3>Hide Email Address</h3>
+                    <p>Keep your email hidden from public pages.</p>
+                </div>
+            </div>
+
+            <input type="checkbox"
+                   name="hide_email"
+                   {% if profile.hide_email %}checked{% endif %}
+                   hidden>
+
+            <button class="alert-toggle" type="button">
+                <span></span>
+            </button>
+        </label>
+
+        <label class="alert-card {% if profile.auto_logout %}active{% endif %}">
+            <div class="alert-left">
+                <div class="alert-icon">
+                    <i class="fas fa-right-from-bracket"></i>
+                </div>
+
+                <div class="alert-content">
+                    <h3>Auto Logout</h3>
+                    <p>Automatically logout after inactivity.</p>
+                </div>
+            </div>
+
+            <input type="checkbox"
+                   name="auto_logout"
+                   {% if profile.auto_logout %}checked{% endif %}
+                   hidden>
+
+            <button class="alert-toggle" type="button">
+                <span></span>
+            </button>
+        </label>
+
+        <div class="alert-card download-card">
+            <div class="alert-left">
+                <div class="alert-icon">
+                    <i class="fas fa-download"></i>
+                </div>
+
+                <div class="alert-content">
+                    <h3>Download My Data</h3>
+                    <p>Request your account and booking data.</p>
+                </div>
+            </div>
+
+            <a href="{% url 'download_my_data' %}" class="download-btn">
+            <i class="fas fa-download"></i>
+                 Download
+            </a>
+        </div>
+
+        <div class="alerts-actions">
+            <button type="reset" class="reset-btn">
+                <i class="fas fa-rotate-left"></i>
+                Reset
+            </button>
+
+            <button type="submit" class="save-btn">
+                <i class="fas fa-circle-check"></i>
+                Save Privacy Settings
+            </button>
+
+            <a href="{% url 'change_password' %}" class="security-btn">
+                <i class="fas fa-shield-halved"></i>
+                Increase Security
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.alerts-page{
+    max-width:920px;
+    margin:35px auto;
+    padding:18px;
+}
+
+.alerts-hero{
+    background:linear-gradient(135deg,#064e4e,#0f766e);
+    border-radius:28px;
+    padding:34px;
+    margin-bottom:24px;
+    color:white;
+    box-shadow:0 18px 45px rgba(0,0,0,.14);
+}
+
+.alerts-hero h1{
+    margin:0 0 10px;
+    font-size:38px;
+    font-family:'Marcellus',serif;
+}
+
+.alerts-hero p{
+    margin:0;
+    color:#d7fffb;
+    font-size:15px;
+    line-height:1.7;
+}
+
+.alerts-box{
+    background:white;
+    border-radius:30px;
+    padding:20px;
+    border:1px solid #dcefed;
+    box-shadow:0 18px 50px rgba(15,118,110,.10);
+}
+
+.alert-card{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:20px;
+    border-radius:24px;
+    background:#f8fbfb;
+    border:1px solid #dcefed;
+    margin-bottom:16px;
+    cursor:pointer;
+    transition:.3s ease;
+}
+
+.alert-card:hover{
+    transform:translateY(-2px);
+    border-color:#0f766e;
+}
+
+.alert-card.active{
+    background:#edfdf7;
+    border-color:#0f766e;
+    box-shadow:0 12px 30px rgba(15,118,110,.10);
+}
+
+.alert-left{
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.alert-icon{
+    width:56px;
+    height:56px;
+    min-width:56px;
+    border-radius:18px;
+    background:linear-gradient(135deg,#0f766e,#115e59);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:21px;
+}
+
+.alert-content h3{
+    margin:0 0 5px;
+    font-size:20px;
+    font-weight:800;
+    color:#052e2e;
+}
+
+.alert-content p{
+    margin:0;
+    font-size:14px;
+    color:#64748b;
+}
+
+.alert-toggle{
+    width:62px;
+    height:34px;
+    border:none;
+    border-radius:40px;
+    background:#cbd5e1;
+    position:relative;
+    cursor:pointer;
+    transition:.3s ease;
+    flex-shrink:0;
+}
+
+.alert-toggle span{
+    width:26px;
+    height:26px;
+    background:white;
+    border-radius:50%;
+    position:absolute;
+    top:4px;
+    left:4px;
+    transition:.3s ease;
+    box-shadow:0 4px 12px rgba(0,0,0,.18);
+}
+
+.alert-card.active .alert-toggle{
+    background:#0f766e;
+}
+
+.alert-card.active .alert-toggle span{
+    transform:translateX(28px);
+}
+
+.download-card{
+    cursor:default;
+}
+
+.download-btn{
+    border:none;
+    padding:13px 20px;
+    border-radius:15px;
+    cursor:pointer;
+    font-weight:800;
+    background:#eef2f7;
+    color:#334155;
+}
+
+.alerts-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:14px;
+    margin-top:8px;
+    flex-wrap:wrap;
+}
+
+.alerts-actions button,
+.security-btn{
+    border:none;
+    padding:13px 22px;
+    border-radius:15px;
+    cursor:pointer;
+    font-weight:800;
+    transition:.3s ease;
+    text-decoration:none;
+}
+
+.reset-btn{
+    background:#eef2f7;
+    color:#334155;
+}
+
+.save-btn{
+    background:linear-gradient(135deg,#0f766e,#064e4e);
+    color:white;
+    box-shadow:0 12px 28px rgba(15,118,110,.18);
+}
+
+.security-btn{
+    background:#fff5f5;
+    color:#dc2626;
+}
+
+@media(max-width:768px){
+    .alerts-hero{
+        padding:26px;
+    }
+
+    .alerts-hero h1{
+        font-size:30px;
+    }
+
+    .alert-card{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .alerts-actions{
+        flex-direction:column;
+    }
+
+    .alerts-actions button,
+    .security-btn{
+        width:100%;
+        text-align:center;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+    document.querySelectorAll(".alert-card input[type='checkbox']").forEach(function(checkbox){
+
+        const card = checkbox.closest(".alert-card");
+        const toggle = card.querySelector(".alert-toggle");
+
+        card.addEventListener("click", function(e){
+
+            if(e.target.closest(".download-btn")){
+                return;
+            }
+
+            if(e.target.closest("a")){
+                return;
+            }
+
+            if(e.target.closest("button")){
+                e.preventDefault();
+            }
+
+            checkbox.checked = !checkbox.checked;
+            card.classList.toggle("active", checkbox.checked);
+        });
+
+        if(toggle){
+            toggle.addEventListener("click", function(e){
+                e.preventDefault();
+            });
+        }
+
+    });
+
+});
+</script>
+{% endblock %}

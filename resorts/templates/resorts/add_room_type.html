@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Room Type{% endblock %}
+
+{% block content %}
+
+<style>
+.add-room-page{
+    min-height:100vh;
+    background:#f5f4ef;
+    padding:70px 20px;
+}
+
+.add-room-card{
+    max-width:720px;
+    margin:auto;
+    background:#fff;
+    border-radius:32px;
+    padding:34px;
+    box-shadow:0 24px 70px rgba(15,23,42,.10);
+}
+
+.add-room-head{
+    background:linear-gradient(135deg,#063f37,#0f766e);
+    color:white;
+    border-radius:26px;
+    padding:30px;
+    margin-bottom:28px;
+}
+
+.add-room-head h1{
+    font-family:'Marcellus','Playfair Display',serif;
+    font-size:42px;
+}
+
+.add-room-head p{
+    color:#dceff1;
+    margin-top:8px;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:900;
+    color:#073f37;
+    text-transform:uppercase;
+    font-size:12px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    width:100%;
+    height:56px;
+    border:1px solid #cbd5e1;
+    border-radius:18px;
+    padding:0 16px;
+    font-weight:700;
+    outline:none;
+}
+
+.form-group textarea{
+    height:110px;
+    padding-top:14px;
+}
+
+.btn-add-room{
+    width:100%;
+    height:56px;
+    border:none;
+    border-radius:999px;
+    background:#d6a13d;
+    color:white;
+    font-weight:900;
+    cursor:pointer;
+}
+
+.back-link{
+    display:block;
+    text-align:center;
+    margin-top:18px;
+    color:#0f766e;
+    font-weight:800;
+    text-decoration:none;
+}
+</style>
+
+<section class="add-room-page">
+
+    <form method="POST" class="add-room-card">
+        {% csrf_token %}
+
+        <div class="add-room-head">
+            <h1>Add Room Type</h1>
+            <p>Create a new room type for your managed resort.</p>
+        </div>
+
+        {{ form.non_field_errors }}
+        {% for field in form %}
+        <div class="form-group">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {{ field.errors }}
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="btn-add-room">
+            Add Room Type
+        </button>
+
+        <a href="{% url 'manager_bookings' %}" class="back-link">
+            Back to Manager Dashboard
+        </a>
+
+    </form>
+
+</section>
+
+{% endblock %}

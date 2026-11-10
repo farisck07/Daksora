@@ -1,0 +1,32 @@
+{% extends 'account/base.html' %}{% load static account_ui %}
+{% block title %}Manage package requests · Daksora{% endblock %}
+{% block crumb %}Package manager{% endblock %}
+{% block account_content %}
+<link rel="stylesheet" href="{% static 'css/payments.css' %}">
+<header class="pa-page-heading"><p class="pa-kicker">{% if user.is_staff %}ADMIN WORKSPACE{% else %}PACKAGE MANAGER WORKSPACE{% endif %}</p><h1>Every journey starts here.</h1><p>Review a client's request, confirm the services and accept it to open payment.</p></header>
+<div class="dp-money-grid pa-panel"><div><small>Awaiting acceptance</small><strong>{{ counts.pending }}</strong></div><div><small>Accepted requests</small><strong>{{ counts.accepted }}</strong></div><div><small>Client payment choices</small><strong class="dp-small">10% advance or full payment</strong></div></div>
+<section class="pa-panel">
+  <nav class="dq-tabs" aria-label="Request status"><a class="pa-button pa-outline" href="?status=pending" {% if filter_status == 'pending' %}aria-current="page"{% endif %}>Awaiting acceptance</a><a class="pa-button pa-outline" href="?status=accepted" {% if filter_status == 'accepted' %}aria-current="page"{% endif %}>Accepted</a><a class="pa-button pa-outline" href="?status=all" {% if filter_status == 'all' %}aria-current="page"{% endif %}>All requests</a></nav>
+  <form method="get" class="dq-search pa-edit-form"><input type="hidden" name="status" value="{{ filter_status }}"><label for="request-search">Find a package or client<input id="request-search" type="search" name="q" value="{{ search }}" maxlength="150" placeholder="Package or client name"></label><button class="pa-button">Search</button></form>
+</section>
+{% for enquiry in page_obj %}
+<article class="pa-panel dq-request">
+  <div class="pa-section-title"><span class="pa-tag">{% if enquiry.payment_account %}Accepted{% elif enquiry.status == 'closed' %}Closed{% else %}Awaiting acceptance{% endif %}</span><small>{{ enquiry.short_reference }}</small></div>
+  <h2>{{ enquiry.package.name }}</h2>
+  <div class="dp-detail-grid"><div><small>Client</small><strong>{{ enquiry.user.get_full_name|default:enquiry.user.username }}</strong></div><div><small>Travel dates</small><strong>{{ enquiry.start_date|date:'d M Y' }} → {{ enquiry.estimate.end_date }}</strong></div><div><small>Group</small><strong>{{ enquiry.travellers }} travellers · {{ enquiry.estimate.duration_days }} days</strong></div><div><small>Package manager</small><strong>{% if enquiry.package.provider_id %}{{ enquiry.package.provider.get_full_name|default:enquiry.package.provider.username }}{% else %}Assign when accepting{% endif %}</strong></div></div>
+  <p>{% if enquiry.guided_days %}<strong>Guide requested:</strong> {{ enquiry.guide.name }} · {{ enquiry.language }} · Days {{ enquiry.guided_days|join:', ' }}{% else %}Self-guided · no guide requested{% endif %}</p>
+  {% if enquiry.notes %}<p class="dp-notice">{{ enquiry.notes|linebreaksbr }}</p>{% endif %}
+  {% if enquiry.payment_account %}
+    {% with account=enquiry.payment_account %}<p><strong>Approved total ₹{{ account.final_amount }}</strong> · {{ account.get_payment_status_display }}</p>{% if account.amount_paid %}<p>Paid online ₹{{ account.amount_paid }} · Due to Provider ₹{{ account.due_to_provider }}</p>{% elif account.status == 'pending' %}<p class="pa-muted">The client can review billing and choose a payment option in My package requests.</p>{% else %}<p class="pa-muted">Booking status: {{ account.get_status_display }}</p>{% endif %}{% endwith %}
+    <a class="pa-button pa-outline" href="{% url 'provider_payments' %}">View payments & settlements {% icon 'arrow' %}</a>
+  {% elif enquiry.status == 'closed' or enquiry.start_date < today %}
+    <p class="pa-muted">This request is closed or its trip date has passed.</p>
+  {% else %}
+    <p><strong>Client's saved estimate: ₹{{ enquiry.estimate.total }}</strong></p>
+    <a class="pa-button" href="{% url 'package_quote' enquiry.pk %}">Review & accept request {% icon 'arrow' %}</a>
+    <p class="pa-muted dq-help">Confirm the final price and availability on the next page. Acceptance enables checkout; payment verification confirms the booking.</p>
+  {% endif %}
+</article>
+{% empty %}<section class="pa-panel pa-empty"><h2>No matching requests.</h2><p>Client requests for {% if user.is_staff %}all packages{% else %}your assigned packages{% endif %} appear here.</p></section>{% endfor %}
+{% if page_obj.paginator.num_pages > 1 %}<nav class="dp-pagination" aria-label="Pagination">{% if page_obj.has_previous %}<a class="pa-button pa-outline" href="?status={{ filter_status }}&q={{ search|urlencode }}&page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}<span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a class="pa-button pa-outline" href="?status={{ filter_status }}&q={{ search|urlencode }}&page={{ page_obj.next_page_number }}">Next</a>{% endif %}</nav>{% endif %}
+{% endblock %}

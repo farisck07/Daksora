@@ -1,0 +1,180 @@
+CURRENT REVIEW: read START_HERE.md first; migration 0026 is included.
+
+DAKSORA — FINAL PAYMENT UPDATE — 5 OCTOBER 2026
+VS CODE / WINDOWS POWERSHELL
+
+Open the extracted Daksora folder in VS Code, then Terminal > New Terminal > PowerShell.
+The correct folder contains manage.py, requirements.txt, Daksora_resort and daksora_app.
+
+UPDATING YOUR EXISTING COPY
+Stop runserver first with Ctrl+C. Back up your current db.sqlite3, media folder and
+.env before replacing source files. Keep YOUR current database, media and .env
+when installing this update. This source delivery includes no database snapshot.
+Never delete the resorts migrations directory.
+
+1. OPEN THE PROJECT FOLDER
+
+Set-Location "C:\path\to\Daksora"
+
+Change only that path if you extracted the folder elsewhere.
+
+2. CREATE / ACTIVATE THE PYTHON ENVIRONMENT
+
+if (-not (Test-Path ".\.venv\Scripts\python.exe")) { py -3.12 -m venv .venv }
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+
+The execution-policy change lasts only for this terminal session. If Python 3.12
+is not installed but you have a compatible Python version, use py -3 -m venv .venv.
+If activation is unavailable, run .\.venv\Scripts\python.exe in place of python.
+
+3. ENVIRONMENT FILE
+
+if (-not (Test-Path ".env")) { Copy-Item ".env.example" ".env" }
+notepad .env
+
+Use these LOCAL development settings. Keep other existing email/SMS settings:
+
+DJANGO_DEBUG=True
+DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,[::1]
+CORS_ALLOWED_ORIGINS=http://localhost:5000,http://127.0.0.1:5000
+RAZORPAY_KEY_ID=your_actual_rzp_test_key_id
+RAZORPAY_KEY_SECRET=your_actual_test_secret
+RAZORPAY_WEBHOOK_SECRET=your_separate_webhook_secret
+EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend
+
+Replace the placeholder values with YOUR Razorpay Test Mode credentials, or keep
+those fields blank to leave online payments disabled. Never paste a secret into
+HTML, JavaScript, Flutter code or a public repository. Save and close Notepad.
+A private local Django secret is generated automatically when DEBUG=True and
+DJANGO_SECRET_KEY is blank. Production requires your own DJANGO_SECRET_KEY.
+
+4. BACK UP YOUR DATABASE, APPLY THE INCLUDED MIGRATION, AND CHECK
+
+if (Test-Path ".\db.sqlite3") { Copy-Item ".\db.sqlite3" (".\db.sqlite3.backup-" + (Get-Date -Format "yyyyMMdd-HHmmss")) }
+python manage.py migrate
+python manage.py check
+python manage.py makemigrations --check --dry-run
+python manage.py test resorts
+
+Migration 0025 is already included. You do not need to create it yourself.
+The seeds below are OPTIONAL if your state/package catalog is already present:
+
+python manage.py seed_daksora
+python manage.py seed_packages
+
+5. ADMIN ACCOUNT (ONLY IF YOU NEED A NEW ONE)
+
+python manage.py createsuperuser
+
+Keep using your existing admin account if you already have one. No new default
+admin password is included.
+
+6. START THE WEBSITE
+
+python manage.py runserver
+
+Open:
+http://127.0.0.1:8000/                    Website
+http://127.0.0.1:8000/admin/              Django administration
+http://127.0.0.1:8000/admin-finance/      Staff finance and settlement controls
+http://127.0.0.1:8000/manager/payments/   Resort / package-provider payment view
+http://127.0.0.1:8000/payments/           Customer payments and receipts
+
+Use Ctrl+C to stop. After changing .env values, restart runserver.
+
+7. RAZORPAY TEST SETUP
+
+- Sign in to your Razorpay dashboard and switch to Test Mode.
+- Generate/copy Test Mode API keys into .env. The key ID starts with rzp_test_.
+- Enable automatic capture in Razorpay payment capture settings.
+- Create a future-dated booking for a non-demo property with valid room inventory.
+- Complete Summary > Billing > Payment and choose a plan.
+- Use ONLY the test instruments documented by Razorpay, not your real card data:
+  https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/integration-steps/
+- A test failure must never confirm a booking. A successful captured and verified
+  payment should show Advance Paid or Paid in Full.
+- For a final INR 7,000 booking, check:
+    Advance: online 700; Due at Resort 6,300; Daksora settlement 0.
+    Full: online 7,000; Due at Resort 0; Daksora share 700; settlement 6,300.
+- Refresh Bookings in Flutter after returning from the secure browser checkout.
+
+WEBHOOKS
+The endpoint is /payments/razorpay/webhook/. Register a publicly reachable HTTPS
+URL in Razorpay, with the SAME separate secret as RAZORPAY_WEBHOOK_SECRET.
+Example: https://your-domain.example/payments/razorpay/webhook/
+Subscribe to payment.captured, payment.failed, order.paid, refund.processed and
+refund.failed. Localhost cannot receive public webhooks without a configured
+HTTPS tunnel. The customer Check payment status action and staff reconciliation
+work locally using authenticated server-to-server Razorpay requests.
+
+Never mark payment records paid by editing the database. The payment plan is
+locked once an order is created, preventing advance/full order confusion. Retry
+uses that order. If debited, check status before trying to pay again.
+
+8. ENABLE A REAL TRAVEL-PACKAGE CHECKOUT
+
+- In /admin/, create the provider's user account. It can be an ordinary active user.
+- Edit the Travel package and assign that Provider account.
+- Create/assign a real active Tour guide, with the requested language and group
+  capacity. Uncheck is_demo only for an actual confirmed guide.
+- The customer submits their existing package request with dates and guide days.
+- The assigned provider signs in and opens /manager/payments/ > Review & quote.
+- Confirm final price, any discount, expiry, guide, pickup, inclusions and direct
+  balance-payment terms. Approve the quote.
+- The customer opens My package requests > Review booking & pay.
+- Both the advance/full choices then use the same verified 10% payment flow.
+- Example packages remain estimates until the provider approves the real services.
+
+9. SETTLEMENTS AND CANCELLATIONS
+
+For a full payment, finance records a pending settlement of 90%. Staff transfers
+that money separately, then enters the completed transfer reference in Finance
+and selects Record completed settlement. This records the payout; it does not
+initiate a bank transfer or Razorpay Route transfer. Advance payments create no
+Daksora-to-provider settlement.
+
+The existing staff-reviewed, 24-hour online refund eligibility rule is retained.
+The refundable amount is the online amount actually captured: 10% for advance,
+100% for full. No direct provider balance is refunded by Daksora. A pending refund
+is not called refunded until the provider reports it processed. An ambiguous
+provider timeout is reconciled without automatically issuing another refund.
+
+Historical full payments are imported with settlements on hold because previous
+payouts cannot be inferred. Captured payments with an inventory/date conflict,
+unknown refunds, external refunds and previously settled cancellations require
+manual finance reconciliation. Do not repeat a charge or payout to resolve them.
+
+10. FLUTTER SOURCE — RUN ON YOUR OWN FLUTTER INSTALLATION
+
+Open a SECOND PowerShell terminal at the Daksora folder; keep Django running:
+
+Set-Location .\daksora_app
+flutter --version
+flutter pub get
+flutter analyze
+flutter test
+flutter run -d chrome --web-port 5000 --dart-define=API_BASE_URL=http://127.0.0.1:8000
+
+For a physical Android phone, run Django using the existing LAN launcher:
+
+Set-Location ..
+.\Start-Daksora.ps1 -Lan
+
+Then in a separate terminal, use your computer's Wi-Fi IPv4 address in
+API_BASE_URL; the phone must reach that address. Do not use 127.0.0.1 on the phone.
+The secure checkout opens externally, so prefer a LAN-reachable URL over an
+emulator-only hostname for payment testing. Allow local server access in Windows
+Firewall when prompted by your own development setup.
+
+For a release APK after your local checks and release signing configuration:
+flutter build apk --release --dart-define=API_BASE_URL=https://your-real-domain
+
+iOS builds require macOS, Xcode and Apple signing. This ZIP contains source, not
+an APK, IPA, signed app-store release or hosted website.
+
+This environment could not run Flutter compilation or a real Razorpay test-account
+transaction. Backend tests used gateway mocks and actual SDK signature validation.
+Complete the Razorpay Test Mode and Flutter checks on your machine before launch.

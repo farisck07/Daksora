@@ -1,0 +1,271 @@
+{% extends 'base.html' %}
+
+{% block title %}Theme Preferences{% endblock %}
+
+{% block content %}
+
+<style>
+.theme-page{
+    min-height:100vh;
+    background:#f5f4ef;
+    padding:80px 20px;
+}
+
+.theme-card{
+    max-width:850px;
+    margin:auto;
+    background:#fff;
+    border-radius:34px;
+    padding:34px;
+    box-shadow:0 24px 70px rgba(15,23,42,.10);
+}
+
+.theme-head{
+    background:linear-gradient(135deg,#063f37,#0f6f87);
+    color:white;
+    border-radius:28px;
+    padding:34px;
+    margin-bottom:28px;
+}
+
+.theme-head h1{
+    font-family:'Marcellus',serif;
+    font-size:42px;
+    margin-bottom:8px;
+}
+
+.theme-head p{
+    color:#dceff1;
+    line-height:1.7;
+}
+
+.theme-options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.theme-option{
+    border:2px solid #d8ebe7;
+    border-radius:28px;
+    padding:24px;
+    background:#f8fffe;
+    cursor:pointer;
+    transition:.3s ease;
+}
+
+.theme-option:hover{
+    transform:translateY(-3px);
+    box-shadow:0 16px 35px rgba(15,23,42,.08);
+}
+
+.theme-option input{
+    display:none;
+}
+
+.theme-preview{
+    height:150px;
+    border-radius:22px;
+    margin-bottom:18px;
+    padding:16px;
+}
+
+.light-preview{
+    background:linear-gradient(135deg,#ffffff,#eef9f8);
+    border:1px solid #d8ebe7;
+}
+
+.dark-preview{
+    background:linear-gradient(135deg,#061311,#0f2f2b);
+    border:1px solid #26433d;
+}
+
+.preview-bar{
+    width:70%;
+    height:14px;
+    border-radius:999px;
+    margin-bottom:12px;
+    background:#0f766e;
+}
+
+.preview-line{
+    width:90%;
+    height:10px;
+    border-radius:999px;
+    background:#d6a13d;
+    margin-bottom:10px;
+}
+
+.preview-line.small{
+    width:55%;
+}
+
+.theme-info{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.theme-info strong{
+    color:#073f37;
+    font-size:18px;
+}
+
+.theme-info span{
+    color:#64748b;
+    font-size:13px;
+}
+
+.radio-circle{
+    width:24px;
+    height:24px;
+    border-radius:50%;
+    border:2px solid #94a3b8;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.radio-circle::after{
+    content:"";
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#0f766e;
+    opacity:0;
+}
+
+.theme-option input:checked ~ .theme-info .radio-circle{
+    border-color:#0f766e;
+}
+
+.theme-option input:checked ~ .theme-info .radio-circle::after{
+    opacity:1;
+}
+
+.theme-option:has(input:checked){
+    border-color:#0f766e;
+    background:#eef9f8;
+}
+
+.theme-actions{
+    display:flex;
+    gap:14px;
+    margin-top:30px;
+}
+
+.btn-save,
+.btn-reset{
+    flex:1;
+    border:none;
+    border-radius:999px;
+    padding:16px;
+    font-weight:900;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.btn-save{
+    background:#d6a13d;
+    color:white;
+}
+
+.btn-reset{
+    background:#eef9f8;
+    color:#073f37;
+}
+
+@media(max-width:700px){
+    .theme-page{
+        padding:45px 16px;
+    }
+
+    .theme-card{
+        padding:22px;
+        border-radius:28px;
+    }
+
+    .theme-head{
+        padding:28px 22px;
+    }
+
+    .theme-head h1{
+        font-size:34px;
+    }
+
+    .theme-options{
+        grid-template-columns:1fr;
+    }
+
+    .theme-actions{
+        flex-direction:column;
+    }
+}
+</style>
+
+<section class="theme-page">
+
+    <form method="POST" class="theme-card">
+        {% csrf_token %}
+
+        <div class="theme-head">
+            <h1>Theme Preferences</h1>
+            <p>Choose your preferred appearance for a comfortable booking experience.</p>
+        </div>
+
+        <div class="theme-options">
+
+            <label class="theme-option">
+                <input type="radio" name="theme" value="light" checked>
+
+                <div class="theme-preview light-preview">
+                    <div class="preview-bar"></div>
+                    <div class="preview-line"></div>
+                    <div class="preview-line small"></div>
+                </div>
+
+                <div class="theme-info">
+                    <div>
+                        <strong>Light Mode</strong>
+                        <span>Clean and bright interface</span>
+                    </div>
+                    <div class="radio-circle"></div>
+                </div>
+            </label>
+
+            <label class="theme-option">
+                <input type="radio" name="theme" value="dark">
+
+                <div class="theme-preview dark-preview">
+                    <div class="preview-bar"></div>
+                    <div class="preview-line"></div>
+                    <div class="preview-line small"></div>
+                </div>
+
+                <div class="theme-info">
+                    <div>
+                        <strong>Dark Mode</strong>
+                        <span>Comfortable low-light experience</span>
+                    </div>
+                    <div class="radio-circle"></div>
+                </div>
+            </label>
+
+        </div>
+
+        <div class="theme-actions">
+            <button type="submit" class="btn-save">
+                Save Theme
+            </button>
+
+            <button type="reset" class="btn-reset">
+                Reset
+            </button>
+        </div>
+
+    </form>
+
+</section>
+
+
+{% endblock %}

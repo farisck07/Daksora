@@ -1,0 +1,64 @@
+DAKSORA - FOLDER RENAME FIX - 30 SEPTEMBER 2026
+
+WHAT CAUSED THE ERROR
+
+Renaming the Django configuration folder without updating its Python module
+references causes ModuleNotFoundError for the old folder name. This was reproduced
+in an isolated copy of the project. The supplied screenshot ends before the final
+exception text, so it does not establish whether any other local error is present.
+This package uses the requested name Daksora_resort, including the capital D,
+for both the configuration directory and every settings/URL/WSGI/ASGI reference.
+
+CORRECT FOLDER NAMES
+
+Daksora_resort  Django project configuration: settings.py, urls.py, asgi.py, wsgi.py.
+daksora_app      Flutter project. Its pubspec package name and Dart imports match.
+resorts          Django application containing models, views and migrations.
+
+The outer Daksora folder may be renamed. Keep the three internal names above.
+Do not rename resorts: existing migrations, database tables and model references
+use that app identity. The Flutter repair now uses com.example.daksora as the development native
+application identifier; production signing and final release IDs remain your setup.
+
+WHAT WAS CHANGED
+
+- manage.py, ASGI and WSGI now load Daksora_resort.settings.
+- Settings now point to Daksora_resort.urls and Daksora_resort.wsgi.application.
+- The Flutter directory, pubspec name, test imports and run instructions match.
+- The PowerShell launcher checks the settings folder and selects the correct module.
+- The included database and historical migration files are preserved.
+
+HOW TO USE THIS UPDATE SAFELY
+
+1. Stop the running development server (Ctrl+C).
+2. Back up your current Daksora project folder.
+3. Extract this ZIP into a NEW folder, then open its Daksora folder in VS Code.
+4. If you already used the previous version, copy your CURRENT db.sqlite3 and
+   configured .env into the new Daksora folder. Replace the older bundled database
+   only in the new folder. Copy your current media folder too, if present.
+   Do not copy the old Python .venv; let the launcher create a new one.
+5. Keep the folder names shown above; do not manually rename the settings or app folders.
+6. Open a PowerShell terminal in the folder containing manage.py and run:
+
+powershell -ExecutionPolicy Bypass -File .\Start-Daksora.ps1 -Setup
+
+To create an admin account as part of setup, add -CreateSuperuser to that command.
+The script creates a project Python environment, installs requirements, backs up
+its db.sqlite3, applies migrations, loads missing catalog entries and starts Django.
+
+Website: http://127.0.0.1:8000/
+Admin:   http://127.0.0.1:8000/admin/
+
+NEXT START
+
+powershell -ExecutionPolicy Bypass -File .\Start-Daksora.ps1
+
+MANUAL CHECKS (after setup installed the requirements)
+
+.\.venv\Scripts\python.exe manage.py check
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py runserver
+
+Use the project .venv interpreter so global Python packages do not interfere.
+If an error remains, copy the final 10 lines of the terminal traceback.
+See RUN_IN_VSCODE.txt for Flutter commands and TESTING.md for validation limits.

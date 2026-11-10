@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% load static account_ui %}
+{% block content %}<div class="pa-layout">
+<aside class="pa-sidebar" aria-label="Account navigation"><div class="pa-sidebar-label">YOUR DAKSORA</div><nav>
+<a href="{% url 'dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}>{% icon 'grid' %}Overview</a>
+<a href="{% url 'profile' %}" {% if request.resolver_match.url_name == 'profile' or request.resolver_match.url_name == 'edit_profile' %}aria-current="page"{% endif %}>{% icon 'user' %}My profile</a>
+<a href="{% url 'my_bookings' %}">{% icon 'bag' %}My bookings</a>
+<a href="{% url 'package_requests' %}">{% icon 'route' %}Package requests</a>
+<a href="{% url 'notifications' %}" {% if request.resolver_match.url_name == 'notifications' %}aria-current="page"{% endif %}>{% icon 'bell' %}Notifications{% if unread_notifications_count %}<b class="pa-count">{{ unread_notifications_count }}</b>{% endif %}</a>
+<a href="{% url 'payment_history' %}">{% icon 'bag' %}Payments & receipts</a>
+<span class="pa-sidebar-label">MAKE IT YOURS</span>
+<a href="{% url 'settings' %}" {% if request.resolver_match.url_name == 'settings' or request.resolver_match.url_name == 'privacy_settings' or request.resolver_match.url_name == 'notification_settings' or request.resolver_match.url_name == 'booking_alerts' or request.resolver_match.url_name == 'change_password' %}aria-current="page"{% endif %}>{% icon 'settings' %}Account settings</a>
+<a href="{% url 'theme_preferences' %}" {% if request.resolver_match.url_name == 'theme_preferences' %}aria-current="page"{% endif %}>{% icon 'sun' %}Appearance</a>
+<a href="{% url 'choose_state' %}">{% icon 'pin' %}Change destination</a>
+{% if user.is_staff %}<span class="pa-sidebar-label">WORKSPACE</span><a href="/admin/">{% icon 'shield' %}Administration</a><a href="{% url 'admin_finance' %}">{% icon 'grid' %}Finance overview</a>{% endif %}
+{% if user.managed_resorts.exists %}<a href="{% url 'manager_bookings' %}">{% icon 'bag' %}Manage my stays</a>{% endif %}
+{% if user.provided_packages.exists or user.is_staff %}<a href="{% url 'package_request_queue' %}" {% if request.resolver_match.url_name == 'package_request_queue' or request.resolver_match.url_name == 'package_quote' %}aria-current="page"{% endif %}>{% icon 'route' %}Manage package requests</a>{% endif %}
+{% if user.managed_resorts.exists or user.provided_packages.exists or user.is_staff %}<a href="{% url 'provider_payments' %}">{% icon 'grid' %}Provider payments</a>{% endif %}</nav><div class="pa-sidebar-note"><span class="pa-kicker">A LITTLE INSPIRATION</span><strong>Your next chapter<br>starts with a place.</strong><a href="{% url 'package_list' %}">Explore packages {% icon 'arrow' %}</a></div>
+<form method="post" action="{% url 'logout' %}" class="pa-signout">{% csrf_token %}<button>{% icon 'logout' %}Sign out</button></form></aside>
+<section class="pa-content"><div class="pa-breadcrumb"><a href="{% url 'home' %}">Daksora</a><span>/</span><span>{% block crumb %}Your account{% endblock %}</span></div>{% block account_content %}{% endblock %}<div class="pa-footnote">Daksora <span>Stay. Explore. South India.</span></div></section></div>{% endblock %}

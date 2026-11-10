@@ -1,0 +1,72 @@
+[
+  {
+    "slug": "kerala",
+    "path": "/static/images/regions/kerala.jpg",
+    "title": "File:AMAZING LANDSCAPES 02.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:AMAZING_LANDSCAPES_02.jpg",
+    "credit": "Pppatel6756 \u00b7 CC BY-SA 4.0",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/AMAZING_LANDSCAPES_02.jpg/1920px-AMAZING_LANDSCAPES_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+    "slug": "tamil-nadu",
+    "path": "/static/images/regions/tamil-nadu.jpg",
+    "title": "File:Mamallapuram, Shore Temple, India.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mamallapuram,_Shore_Temple,_India.jpg",
+    "credit": "Vyacheslav Argenberg \u00b7 CC BY 4.0",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Mamallapuram%2C_Shore_Temple%2C_India.jpg/1920px-Mamallapuram%2C_Shore_Temple%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+    "slug": "karnataka",
+    "path": "/static/images/regions/karnataka.jpg",
+    "title": "File:Mysore Palace (1).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mysore_Palace_(1).jpg",
+    "credit": "Hari R \u00b7 CC BY 2.0",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Mysore_Palace_%281%29.jpg/1920px-Mysore_Palace_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+    "slug": "andhra-pradesh",
+    "path": "/static/images/regions/andhra-pradesh.jpg",
+    "title": "File:Shiva, Parvati statues on Kailasagiri 04.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Shiva,_Parvati_statues_on_Kailasagiri_04.jpg",
+    "credit": "IM3847 \u00b7 CC BY-SA 4.0",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Shiva%2C_Parvati_statues_on_Kailasagiri_04.jpg/1920px-Shiva%2C_Parvati_statues_on_Kailasagiri_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+    "slug": "telangana",
+    "path": "/static/images/regions/telangana.jpg",
+    "title": "File:Salar Jung Museum, the building and complex in Hyderabad 06.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Salar_Jung_Museum,_the_building_and_complex_in_Hyderabad_06.jpg",
+    "credit": "Pinakpani \u00b7 CC BY-SA 4.0",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Salar_Jung_Museum%2C_the_building_and_complex_in_Hyderabad_06.jpg/1920px-Salar_Jung_Museum%2C_the_building_and_complex_in_Hyderabad_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+    "slug": "goa",
+    "path": "/static/images/regions/goa.jpg",
+    "title": "File:FortAquada2,Goa.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:FortAquada2,Goa.JPG",
+    "credit": "Aruna at Malayalam Wikipedia \u00b7 CC BY-SA 3.0",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/FortAquada2%2CGoa.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+    "slug": "puducherry",
+    "path": "/static/images/regions/puducherry.jpg",
+    "title": "File:Beach Promenade, Pondicherry, India.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Beach_Promenade,_Pondicherry,_India.jpg",
+    "credit": "Dey.sandip \u00b7 CC BY 3.0",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "source_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Beach_Promenade%2C_Pondicherry%2C_India.jpg/1920px-Beach_Promenade%2C_Pondicherry%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+]

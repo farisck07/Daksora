@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Register – Kerala Resorts{% endblock %}
+{% block content %}
+<div class="auth-page">
+    <div class="auth-bg" style="background-image: url('https://images.unsplash.com/photo-1599661046289-e31897846e41?w=1200')">
+        <div class="auth-overlay"></div>
+    </div>
+    <div class="auth-card">
+        <div class="auth-logo">🌴</div>
+        <h1>Join Kerala Resorts</h1>
+        <p>Create an account to start booking your dream vacation</p>
+        <form method="POST">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="form-group">
+                <label>{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}<span class="field-error">{{ field.errors.0 }}</span>{% endif %}
+                {% if field.help_text %}<small class="help-text">{{ field.help_text }}</small>{% endif %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="auth-btn">Create Account</button>
+        </form>
+        <div class="auth-links">
+            <p>Already have an account? <a href="{% url 'login' %}">Sign in</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

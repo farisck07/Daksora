@@ -1,0 +1,27 @@
+{% load static account_ui %}<!DOCTYPE html>
+<html lang="en" data-theme-preference="{{ account_theme|default:'system' }}" data-authenticated="{{ user.is_authenticated|yesno:'true,false' }}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Daksora · Stay. Explore. South India.{% endblock %}</title>
+<script src="{% static 'js/theme-init.js' %}"></script>
+<link rel="icon" href="{% static 'images/daksora-logo.png' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="{% static 'css/main.css' %}">
+<link rel="stylesheet" href="{% static 'css/daksora.css' %}">
+<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">
+{% block extra_css %}{% endblock %}<link rel="stylesheet" href="{% static 'css/premium.css' %}"></head>
+<body class="daksora" data-motif="{{ current_state.motif|default:'waves' }}" style="--region:{{ current_state.primary_color|default:'#12554c' }};--accent:{{ current_state.accent_color|default:'#d4a84a' }}">
+<a class="ds-skip" href="#main">Skip to content</a>
+<header class="ds-header"><div class="ds-nav">
+<a class="ds-brand" href="{% url 'home' %}"><img src="{% static 'images/daksora-logo.png' %}" alt=""><span>Daksora<small>STAY. EXPLORE. SOUTH INDIA.</small></span></a>
+<button class="ds-menu" type="button" aria-expanded="false" aria-controls="ds-links">Menu ☰</button>
+<nav id="ds-links" aria-label="Main navigation"><a href="{% url 'home' %}">Discover</a><a href="{% url 'resort_list' %}">Stays</a><a href="{% url 'place_list' %}">Places</a><a href="{% url 'package_list' %}">Packages</a><a href="{% url 'guide_list' %}">Guides</a><a href="{% url 'travel_map' %}">Map ↗</a></nav>
+<a class="ds-state-pill" href="{% url 'choose_state' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> {{ current_state.name|default:'Choose your state' }} <span>⌄</span></a>
+<div class="ds-tools"><button class="ds-icon-button" type="button" data-theme-toggle data-theme-url="{% url 'theme_preferences' %}" aria-label="Switch appearance"><span class="ds-theme-sun">{% icon 'moon' %}</span><span class="ds-theme-moon">{% icon 'sun' %}</span></button>{% if user.is_authenticated %}<a class="ds-icon-button" href="{% url 'notifications' %}" aria-label="Notifications{% if unread_notifications_count %}, {{ unread_notifications_count }} unread{% endif %}">{% icon 'bell' %}{% if unread_notifications_count %}<span class="ds-unread">{{ unread_notifications_count }}</span>{% endif %}</a>{% endif %}</div>
+{% if user.is_authenticated %}<details class="ds-account"><summary aria-label="Your account"><span class="ds-avatar">{% if account_profile.avatar %}<img src="{{ account_profile.avatar.url }}" alt="">{% else %}{{ user.first_name|default:user.username|slice:':1'|upper }}{% endif %}</span><span class="ds-account-name">{{ user.first_name|default:user.username|truncatechars:12 }} ⌄</span></summary><div><a href="{% url 'dashboard' %}">Your dashboard</a><a href="{% url 'my_bookings' %}">My bookings</a><a href="{% url 'payment_history' %}">Payments & receipts</a><a href="{% url 'package_requests' %}">My package requests</a>{% if user.is_staff or user.provided_packages.exists %}<a href="{% url 'package_request_queue' %}">Manage package requests</a>{% endif %}<a href="{% url 'profile' %}">Profile</a><a href="{% url 'settings' %}">Settings</a><a href="{% url 'notifications' %}">Notifications{% if unread_notifications_count %} ({{ unread_notifications_count }}){% endif %}</a>{% if user.is_staff %}<a href="/admin/">Manage content</a><a href="{% url 'admin_finance' %}">Finance</a>{% endif %}{% if user.managed_resorts.exists %}<a href="{% url 'manager_bookings' %}">Manage my stays</a>{% endif %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Sign out</button></form></div></details>
+{% else %}<a class="ds-signin" href="{% url 'login' %}">Sign in <span>↗</span></a>{% endif %}
+</div></header>
+{% if messages %}<div class="ds-notices" aria-live="polite">{% for message in messages %}<p class="ds-notice {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+<div class="ds-status" data-theme-status role="status" aria-live="polite"></div><main id="main">{% block content %}{% endblock %}</main>
+<footer class="ds-footer"><div><a class="ds-wordmark" href="{% url 'home' %}">Daksora<span>✳</span></a><p>More than a destination.<br>A different way to discover.</p><small>© {% now "Y" %} Muhammed Faris C K.<br>All rights reserved.</small></div><div><strong>Your next chapter</strong><a href="{% url 'choose_state' %}">Choose a state</a><a href="{% url 'resort_list' %}">Find a stay</a><a href="{% url 'place_list' %}">Explore places</a><a href="{% url 'package_list' %}">Travel packages & guides</a></div><div><strong>South India, and Goa.</strong><p>Kerala · Tamil Nadu · Karnataka<br>Andhra Pradesh · Telangana<br>Goa · Puducherry</p><small>Entry fees can change. Check the linked official sources.</small></div></footer>
+<script src="{% static 'vendor/leaflet/leaflet.js' %}"></script><script src="{% static 'js/daksora.js' %}" defer></script>
+<script src="{% static 'js/premium.js' %}" defer></script>
+{% block extra_js %}{% endblock %}{% block scripts %}{% endblock %}</body></html>

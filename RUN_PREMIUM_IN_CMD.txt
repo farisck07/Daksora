@@ -1,0 +1,86 @@
+LATEST PAYMENT UPDATE: read RUN_DAKSORA_POWERSHELL.txt first.
+Migration 0025 and the updated Razorpay/provider setup are included.
+
+DAKSORA PREMIUM UPDATE — WINDOWS CMD
+
+Run commands from the folder containing manage.py.
+Replace C:\Projects\Daksora with your actual extracted project location.
+
+EXISTING PROJECT: preserve your current db.sqlite3, .env and media folder when
+copying the new source. Back them up first. Do not replace newer data with the
+ZIP's bundled database. The new migrations preserve existing records.
+
+FIRST SETUP (skip venv creation if you already have .venv)
+
+cd /d C:\Projects\Daksora
+py -3 -m venv .venv
+call .venv\Scripts\activate.bat
+python -m pip install -r requirements.txt
+if not exist .env copy .env.example .env
+
+APPLY THE UPDATE
+
+copy db.sqlite3 db.before-premium-2026-10-04.sqlite3
+python manage.py migrate
+python manage.py check
+python manage.py runserver
+
+If the backup filename already exists, choose a new backup name instead of
+replacing your earlier backup.
+
+Open http://127.0.0.1:8000/
+Sign in, choose a state, and open Your dashboard from the account menu.
+Dashboard: http://127.0.0.1:8000/dashboard/
+Settings: http://127.0.0.1:8000/settings/
+Admin: http://127.0.0.1:8000/admin/
+
+If you need a new administrator, stop the server with Ctrl+C, run:
+
+python manage.py createsuperuser
+python manage.py runserver
+
+NEXT START
+
+cd /d C:\Projects\Daksora
+call .venv\Scripts\activate.bat
+python manage.py runserver
+
+FLUTTER APP — SECOND CMD TERMINAL
+
+Keep Django running in the first terminal. Flutter 3.44+ is required by this
+project. Use your existing Flutter installation; these commands do not install it.
+
+cd /d C:\Projects\Daksora\daksora_app
+flutter pub get
+flutter analyze
+flutter test
+flutter run -d chrome --web-port 5000 --dart-define=API_BASE_URL=http://127.0.0.1:8000
+
+Or use the existing convenience launcher from that app folder:
+
+Start-Daksora-App.cmd
+
+ANDROID EMULATOR
+
+flutter devices
+flutter run -d YOUR_EMULATOR_ID --dart-define=API_BASE_URL=http://10.0.2.2:8000
+
+Replace YOUR_EMULATOR_ID with the ID listed by flutter devices. For a physical
+phone, follow daksora_app\RUN_IN_CMD.txt and use your PC's LAN address.
+An iOS build needs macOS/Xcode and your signing configuration; it cannot be
+built from Windows CMD. Use an HTTPS backend for release and iOS device testing.
+
+HOSTED DJANGO UPDATE (in your hosting provider's terminal)
+
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py collectstatic --noinput
+
+Then restart the web application using your host's controls. Preserve your hosted
+database and media. Changes to the installed Flutter app require a new app build.
+
+VALIDATION LIMIT
+
+37 Django tests passed in the authoring environment. Flutter source syntax was
+checked; Flutter analysis, widget tests and Android/iOS compilation remain
+unverified. Run the Flutter validation commands above before release.

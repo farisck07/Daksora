@@ -1,0 +1,56 @@
+name: daksora_app
+description: Daksora - stays, culture and tourist places across South India and Goa.
+publish_to: 'none'
+version: 2.2.0+5
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+  flutter: '>=3.44.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  http: ^1.6.0
+  provider: ^6.1.5
+  shared_preferences: ^2.5.3
+  flutter_secure_storage: ^9.2.4
+  url_launcher: ^6.3.2
+  flutter_map: ^8.2.0
+  latlong2: ^0.9.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/daksora-logo.png
+  fonts:
+    - family: Daksora malayalam
+      fonts:
+        - asset: assets/fonts/malayalam.ttf
+    - family: Daksora tamil
+      fonts:
+        - asset: assets/fonts/tamil.ttf
+    - family: Daksora telugu
+      fonts:
+        - asset: assets/fonts/telugu.ttf
+    - family: Daksora kannada
+      fonts:
+        - asset: assets/fonts/kannada.ttf
+    - family: Daksora devanagari
+      fonts:
+        - asset: assets/fonts/devanagari.ttf
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/daksora-logo.png
+  remove_alpha_ios: true
+  background_color_ios: '#f7f6ef'
+  adaptive_icon_background: '#f7f6ef'
+  adaptive_icon_foreground: assets/daksora-logo.png
+  web:
+    generate: true
+    image_path: assets/daksora-logo.png
+    background_color: '#f7f6ef'
+    theme_color: '#12554c'

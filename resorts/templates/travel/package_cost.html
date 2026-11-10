@@ -1,0 +1,3 @@
+<div class="ds-cost-total"><p class="ds-eyebrow">ESTIMATED TRIP TOTAL</p><strong>₹{{ quote.total|floatformat:0 }}</strong><span>₹{{ quote.per_person|floatformat:0 }} per person · {{ quote.travellers }} traveller{{ quote.travellers|pluralize }}</span></div>
+<div class="ds-cost-rows">{% for row in quote.rows %}<div><span>{{ row.label }}<small>{{ row.basis }} · ₹{{ row.rate|floatformat:0 }}{% if row.key != 'buffer' %} / unit{% endif %}</small></span><b>₹{{ row.amount|floatformat:0 }}</b></div>{% endfor %}</div>
+<p class="ds-caption">{{ quote.pricing_notes }}</p>

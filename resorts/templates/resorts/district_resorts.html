@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}{{ district.name }} Resorts – Kerala{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>{{ district.name }}</h1>
+        <p>{{ district.description }}</p>
+    </div>
+</div>
+<div class="container">
+    <div class="resorts-grid" style="padding:2rem 0">
+        {% for resort in resorts %}
+        <article class="resort-card">
+            <div class="card-image">
+                <img src="{{ resort.image_url }}" alt="{{ resort.name }}" loading="lazy">
+                <div class="card-badge">{{ resort.get_category_display }}</div>
+                <div class="card-rating"><i class="fas fa-star"></i> {{ resort.rating }}</div>
+            </div>
+            <div class="card-body">
+                <h3 class="card-title"><a href="{% url 'resort_detail' resort.slug %}">{{ resort.name }}</a></h3>
+                <p class="card-desc">{{ resort.short_description }}</p>
+                <div class="card-footer">
+                    {% with resort.room_types.all.first as room %}
+                    {% if room %}
+                    <div class="card-price"><small>From</small> <strong>₹{{ room.price_per_night|floatformat:0 }}</strong><small>/night</small></div>
+                    {% endif %}
+                    {% endwith %}
+                    <a href="{% url 'resort_detail' resort.slug %}" class="btn-view">View Details</a>
+                </div>
+            </div>
+        </article>
+        {% empty %}
+        <p>No resorts in {{ district.name }} yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

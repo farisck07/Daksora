@@ -1,0 +1,969 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Daksora - Luxury Resorts & Eco Stays{% endblock %}
+
+{% block content %}
+
+<style>
+.home-modern{
+    background:#f6f7f2;
+    overflow-x:hidden;
+}
+
+.modern-hero{
+    min-height:92vh;
+    padding:80px 6%;
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    align-items:center;
+    gap:50px;
+    background:
+        radial-gradient(circle at top left, rgba(212,154,47,.22), transparent 35%),
+        linear-gradient(135deg,#073b3f,#0f4c5c);
+    color:white;
+    overflow:hidden;
+}
+
+.hero-left{
+    position:relative;
+    z-index:2;
+}
+
+.hero-left h1{
+    font-family:'Marcellus',serif;
+    font-size:88px;
+    line-height:1.02;
+    margin-bottom:25px;
+    letter-spacing:-2px;
+}
+
+.hero-left h1 span{
+    color:#f7c873;
+    font-style:italic;
+}
+
+.hero-left p{
+    max-width:650px;
+    font-size:20px;
+    line-height:1.8;
+    color:#dceff1;
+    margin-bottom:35px;
+}
+
+.modern-search{
+    background:white;
+    padding:12px;
+    border-radius:22px;
+    display:flex;
+    gap:10px;
+    max-width:780px;
+    box-shadow:0 25px 60px rgba(0,0,0,.25);
+}
+
+.modern-search input,
+.modern-search select{
+    border:none;
+    outline:none;
+    padding:18px;
+    font-size:16px;
+    border-radius:16px;
+    background:#f8fafc;
+    transition:.3s ease;
+}
+
+.modern-search input{
+    flex:1;
+}
+
+.modern-search input:focus,
+.modern-search select:focus{
+    background:#fff;
+    box-shadow:0 0 0 3px rgba(15,118,110,.12);
+}
+
+.modern-search button{
+    border:none;
+    background:#d49a2f;
+    color:white;
+    padding:0 30px;
+    border-radius:16px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.3s ease;
+}
+
+.modern-search button:hover{
+    transform:translateY(-3px);
+    background:#bd8420;
+}
+
+.hero-actions{
+    display:flex;
+    gap:18px;
+    margin-top:30px;
+}
+
+.hero-actions a{
+    text-decoration:none;
+    padding:15px 26px;
+    border-radius:50px;
+    font-weight:800;
+    transition:.3s ease;
+}
+
+.hero-actions a:hover{
+    transform:translateY(-3px);
+}
+
+.primary-action{
+    background:#f7c873;
+    color:#073b3f;
+}
+
+.secondary-action{
+    border:1px solid rgba(255,255,255,.35);
+    color:white;
+}
+
+.hero-visual{
+    position:relative;
+    min-height:560px;
+}
+
+.image-card{
+    position:absolute;
+    border-radius:34px;
+    overflow:hidden;
+    box-shadow:0 30px 70px rgba(0,0,0,.35);
+}
+
+.image-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.image-main{
+    width:72%;
+    height:470px;
+    right:0;
+    top:35px;
+}
+
+.image-small{
+    width:48%;
+    height:260px;
+    left:0;
+    bottom:20px;
+    border:8px solid #073b3f;
+}
+
+.floating-card{
+    position:absolute;
+    right:30px;
+    bottom:0;
+    background:white;
+    color:#073b3f;
+    padding:22px;
+    border-radius:24px;
+    box-shadow:0 20px 45px rgba(0,0,0,.2);
+    transition:.3s ease;
+}
+
+.floating-card strong{
+    display:block;
+    font-size:34px;
+    color:#d49a2f;
+}
+
+.stats-strip{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    padding:35px 6%;
+    background:#ffffff;
+}
+
+.stat-box{
+    background:#f8fafc;
+    padding:26px;
+    border-radius:24px;
+    text-align:center;
+    border:1px solid #e2e8f0;
+    transition:.3s ease;
+}
+
+.stat-box:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 45px rgba(0,0,0,.08);
+}
+
+.stat-box h3{
+    font-size:36px;
+    color:#0f766e;
+}
+
+.stat-box p{
+    color:#64748b;
+    font-weight:700;
+}
+
+.home-section{
+    padding:90px 6%;
+}
+
+.section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    margin-bottom:40px;
+}
+
+.section-head span{
+    color:#d49a2f;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.section-head h2{
+    font-family:'Marcellus',serif;
+    color:#073b3f;
+    font-size:48px;
+}
+
+.category-modern-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+}
+
+.modern-cat{
+    min-height:290px;
+    border-radius:30px;
+    padding:28px;
+    text-decoration:none;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:end;
+    background-size:cover;
+    background-position:center;
+    position:relative;
+    overflow:hidden;
+    transition:.45s ease;
+}
+
+.modern-cat::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,.78), rgba(0,0,0,.12));
+    transition:.45s ease;
+}
+
+.modern-cat *{
+    position:relative;
+    z-index:2;
+}
+
+.modern-cat h3{
+    font-size:28px;
+    margin-bottom:8px;
+}
+
+.modern-cat p{
+    color:#e5e7eb;
+}
+
+.modern-cat:hover{
+    transform:translateY(-14px);
+    box-shadow:0 30px 60px rgba(0,0,0,.30);
+    filter:brightness(1.05);
+}
+
+.modern-cat:hover::before{
+    background:linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,.08));
+}
+
+.resort-modern-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:28px;
+}
+
+.modern-resort{
+    background:white;
+    border-radius:30px;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(15,23,42,.08);
+    border:1px solid #e5e7eb;
+    display:flex;
+    flex-direction:column;
+    height:100%;
+    transition:.45s ease;
+}
+
+.modern-resort:hover{
+    transform:translateY(-10px);
+    box-shadow:0 28px 60px rgba(0,0,0,.12);
+}
+
+.modern-resort img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+    transition:.6s ease;
+}
+
+.modern-resort:hover img{
+    transform:scale(1.06);
+}
+
+.modern-resort-body{
+    padding:24px;
+    display:flex;
+    flex-direction:column;
+    flex:1;
+    gap:10px;
+}
+
+.modern-resort-body h3{
+    font-size:25px;
+    color:#073b3f;
+    margin-bottom:4px;
+}
+
+.modern-resort-body p{
+    color:#64748b;
+    line-height:1.6;
+    flex-grow:1;
+}
+
+.resort-meta{
+    display:flex;
+    justify-content:space-between;
+    margin:15px 0;
+    color:#0f766e;
+    font-weight:800;
+}
+
+.view-modern{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    text-decoration:none;
+    background:#0f766e;
+    color:white;
+    padding:14px;
+    border-radius:16px;
+    margin-top:auto;
+    font-weight:800;
+    transition:.3s ease;
+}
+
+.view-modern:hover{
+    background:#0b5d56;
+    transform:translateY(-2px);
+}
+
+.experience-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+}
+
+.experience-card{
+    background:white;
+    padding:32px;
+    border-radius:28px;
+    border:1px solid #e5e7eb;
+    box-shadow:0 15px 35px rgba(15,23,42,.06);
+    transition:.45s ease;
+}
+
+.experience-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 28px 60px rgba(0,0,0,.12);
+}
+
+.experience-card div{
+    font-size:44px;
+    margin-bottom:18px;
+}
+
+.experience-card h3{
+    color:#073b3f;
+    font-size:24px;
+    margin-bottom:12px;
+}
+
+.experience-card p{
+    color:#64748b;
+    line-height:1.7;
+}
+
+.modern-cta{
+    margin:40px 6% 90px;
+    border-radius:40px;
+    padding:70px;
+    text-align:center;
+    background:
+        linear-gradient(rgba(7,59,63,.82), rgba(7,59,63,.9)),
+        url("https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1400&q=80");
+    background-size:cover;
+    background-position:center;
+    color:white;
+    overflow:hidden;
+    position:relative;
+    box-shadow:0 25px 60px rgba(0,0,0,.18);
+}
+
+.modern-cta h2{
+    font-family:'Marcellus',serif;
+    font-size:54px;
+    margin-bottom:15px;
+    position:relative;
+}
+
+.modern-cta p{
+    color:#dceff1;
+    font-size:19px;
+    margin-bottom:30px;
+    position:relative;
+}
+
+.modern-cta a{
+    background:#f7c873;
+    color:#073b3f;
+    text-decoration:none;
+    padding:16px 32px;
+    border-radius:50px;
+    font-weight:900;
+    position:relative;
+    display:inline-block;
+    transition:.3s ease;
+}
+
+.modern-cta a:hover{
+    transform:translateY(-3px);
+}
+
+@media(max-width:900px){
+    .modern-hero{
+        grid-template-columns:1fr;
+    }
+
+    .hero-left h1{
+        font-size:52px;
+    }
+
+    .modern-search{
+        flex-direction:column;
+    }
+
+    .stats-strip{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .category-modern-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .experience-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .section-head{
+        display:block;
+    }
+}
+
+@media(max-width:700px){
+
+    .modern-hero{
+        display:block !important;
+        min-height:auto !important;
+        padding:50px 18px 42px !important;
+        border-bottom-left-radius:32px;
+        border-bottom-right-radius:32px;
+    }
+
+    .hero-left h1{
+        font-size:44px !important;
+        line-height:1.05 !important;
+        margin:0 0 20px !important;
+        letter-spacing:-1px !important;
+    }
+
+    .hero-left p{
+        font-size:15px !important;
+        line-height:1.7 !important;
+        margin-bottom:22px !important;
+    }
+
+    .modern-search{
+        width:100% !important;
+        max-width:100% !important;
+        padding:12px !important;
+        border-radius:22px !important;
+        flex-direction:column !important;
+        gap:10px !important;
+        box-shadow:0 18px 42px rgba(0,0,0,.22) !important;
+    }
+
+    .modern-search input,
+    .modern-search select,
+    .modern-search button{
+        width:100% !important;
+        height:52px !important;
+        padding:0 16px !important;
+        border-radius:16px !important;
+        font-size:14px !important;
+    }
+
+    .hero-actions{
+        flex-direction:column !important;
+        gap:12px !important;
+        margin-top:22px !important;
+    }
+
+    .hero-actions a{
+        width:100% !important;
+        text-align:center !important;
+        padding:14px !important;
+    }
+
+    .hero-visual{
+        position:relative !important;
+        display:flex !important;
+        justify-content:center !important;
+        align-items:center !important;
+        margin-top:34px !important;
+        min-height:360px !important;
+    }
+
+    .image-card{
+        position:absolute !important;
+    }
+
+    .image-main{
+        width:82% !important;
+        height:295px !important;
+        right:0 !important;
+        top:0 !important;
+        border-radius:28px !important;
+    }
+
+    .image-small{
+        width:42% !important;
+        height:150px !important;
+        left:0 !important;
+        bottom:35px !important;
+        border-width:5px !important;
+        border-radius:22px !important;
+    }
+
+    .floating-card{
+        right:8px !important;
+        bottom:0 !important;
+        padding:15px !important;
+        border-radius:22px !important;
+        width:150px !important;
+        font-size:12px !important;
+    }
+
+    .floating-card strong{
+        font-size:34px !important;
+    }
+
+    .stats-strip{
+        grid-template-columns:repeat(3, minmax(0, 1fr)) !important;
+        gap:8px !important;
+        padding:18px 10px !important;
+    }
+
+    .stat-box{
+        padding:13px 5px !important;
+        min-height:92px !important;
+        border-radius:16px !important;
+    }
+
+    .stat-box h3{
+        font-size:23px !important;
+        line-height:1 !important;
+        margin-bottom:7px !important;
+    }
+
+    .stat-box p{
+        font-size:10px !important;
+        line-height:1.25 !important;
+    }
+
+    .home-section{
+        padding:46px 16px !important;
+    }
+
+    .section-head{
+        display:block !important;
+        margin-bottom:22px !important;
+    }
+
+    .section-head span{
+        font-size:12px !important;
+        letter-spacing:1.3px !important;
+    }
+
+    .section-head h2{
+        font-size:34px !important;
+        line-height:1.08 !important;
+        margin-top:8px !important;
+    }
+
+    .section-head .view-modern{
+        width:135px !important;
+        margin-top:16px !important;
+        font-size:13px !important;
+        padding:11px !important;
+    }
+
+    .category-modern-grid{
+        grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+        gap:12px !important;
+    }
+
+    .modern-cat{
+        min-height:170px !important;
+        border-radius:20px !important;
+        padding:14px !important;
+    }
+
+    .modern-cat h3{
+        font-size:18px !important;
+        line-height:1.12 !important;
+        margin-bottom:7px !important;
+    }
+
+    .modern-cat p{
+        font-size:11px !important;
+        line-height:1.35 !important;
+    }
+
+    .resort-modern-grid{
+        grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+        gap:12px !important;
+    }
+
+    .modern-resort{
+        border-radius:18px !important;
+    }
+
+    .modern-resort img{
+        height:125px !important;
+    }
+
+    .modern-resort-body{
+        padding:11px !important;
+        gap:7px !important;
+    }
+
+    .modern-resort-body h3{
+        font-size:15px !important;
+        line-height:1.22 !important;
+    }
+
+    .modern-resort-body p{
+        font-size:10px !important;
+        line-height:1.4 !important;
+        display:-webkit-box !important;
+        -webkit-box-orient:vertical !important;
+        overflow:hidden !important;
+    }
+
+    .resort-meta{
+        display:block !important;
+        font-size:11px !important;
+        line-height:1.55 !important;
+        margin:6px 0 !important;
+    }
+
+    .view-modern{
+        min-height:40px;
+        padding:9px 8px !important;
+        font-size:11px !important;
+        border-radius:12px !important;
+    }
+
+    .experience-grid{
+        grid-template-columns:repeat(3, minmax(0, 1fr)) !important;
+        gap:8px !important;
+    }
+
+    .experience-card{
+        padding:12px 7px !important;
+        border-radius:17px !important;
+        min-height:150px !important;
+        box-shadow:none !important;
+    }
+
+    .experience-card div{
+        font-size:26px !important;
+        margin-bottom:9px !important;
+    }
+
+    .experience-card h3{
+        font-size:13px !important;
+        line-height:1.15 !important;
+        margin-bottom:7px !important;
+    }
+
+    .experience-card p{
+        font-size:9px !important;
+        line-height:1.35 !important;
+    }
+
+    .modern-cta{
+        margin:26px 16px 55px !important;
+        padding:36px 18px !important;
+        border-radius:28px !important;
+    }
+
+    .modern-cta h2{
+        font-size:38px !important;
+        line-height:1.08 !important;
+    }
+
+    .modern-cta p{
+        font-size:14px !important;
+        line-height:1.6 !important;
+        margin-bottom:22px !important;
+    }
+
+    .modern-cta a{
+        display:block !important;
+        width:100% !important;
+        text-align:center !important;
+        padding:14px !important;
+        font-size:14px !important;
+    }
+}
+
+@media(max-width:390px){
+    .hero-left h1{
+        font-size:40px !important;
+    }
+
+    .hero-visual{
+        min-height:340px !important;
+    }
+
+    .image-main{
+        height:275px !important;
+    }
+
+    .image-small{
+        height:140px !important;
+    }
+
+    .section-head h2{
+        font-size:30px !important;
+    }
+
+    .modern-cat{
+        min-height:155px !important;
+    }
+
+    .modern-cat h3{
+        font-size:16px !important;
+    }
+
+    .modern-resort img{
+        height:112px !important;
+    }
+
+    .modern-resort-body h3{
+        font-size:14px !important;
+    }
+
+    .experience-card{
+        min-height:145px !important;
+    }
+}
+</style>
+
+<div class="home-modern">
+
+<section class="modern-hero">
+
+    <div class="hero-left">
+
+        <h1>
+            Discover Luxury <br>
+            <span>Daksora</span>
+        </h1>
+
+        <p>
+            Book handpicked resorts, eco stays, heritage homes and wellness retreats
+            across Kerala’s backwaters, beaches, hills and forests.
+        </p>
+
+        <form class="modern-search" action="{% url 'resort_list' %}" method="GET">
+            <input type="text" name="search" placeholder="Search Munnar, Wayanad, Alleppey...">
+
+            <select name="category">
+                <option value="">All Stays</option>
+                {% for value, label in categories %}
+                    <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Explore</button>
+        </form>
+
+        <div class="hero-actions">
+            <a href="{% url 'resort_list' %}" class="primary-action">Explore Resorts</a>
+            <a href="#experiences" class="secondary-action">Why Kerala?</a>
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+        <div class="image-card image-main">
+            <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=900&q=80" alt="Kerala backwater resort">
+        </div>
+
+        <div class="image-card image-small">
+            <img src="https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=700&q=80" alt="Kerala nature stay">
+        </div>
+
+        <div class="floating-card">
+            <strong>4.7★</strong>
+            Kerala traveller rating
+        </div>
+    </div>
+
+</section>
+
+<section class="stats-strip">
+    <div class="stat-box">
+        <h3>{{ total_resorts }}+</h3>
+        <p>Verified Resorts</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>{{ total_districts }}</h3>
+        <p>Kerala Districts</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>24/7</h3>
+        <p>Booking Support</p>
+    </div>
+</section>
+
+<section class="home-section">
+    <div class="section-head">
+        <div>
+            <span>Choose your vibe</span>
+            <h2>Stay Your Way</h2>
+        </div>
+    </div>
+
+    <div class="category-modern-grid">
+        <a href="{% url 'resort_list' %}?category=luxury" class="modern-cat" style="background-image:url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80')">
+            <h3>Luxury Resorts</h3>
+            <p>Premium stays with world-class comfort.</p>
+        </a>
+
+        <a href="{% url 'resort_list' %}?category=eco" class="modern-cat" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80')">
+            <h3>Eco Stays</h3>
+            <p>Nature-friendly stays surrounded by greenery.</p>
+        </a>
+
+        <a href="{% url 'resort_list' %}?category=heritage" class="modern-cat" style="background-image:url('https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80')">
+            <h3>Heritage Homes</h3>
+            <p>Traditional Kerala architecture and culture.</p>
+        </a>
+
+        <a href="{% url 'resort_list' %}?category=wellness" class="modern-cat" style="background-image:url('https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=800&q=80')">
+            <h3>Wellness Retreats</h3>
+            <p>Ayurveda, yoga, spa and peaceful escapes.</p>
+        </a>
+    </div>
+</section>
+
+<section class="home-section">
+    <div class="section-head">
+        <div>
+            <span>Handpicked</span>
+            <h2>Featured Resorts</h2>
+        </div>
+
+        <a href="{% url 'resort_list' %}" class="view-modern" style="width:160px;">View All</a>
+    </div>
+
+    <div class="resort-modern-grid">
+        {% for resort in featured_resorts %}
+        <div class="modern-resort">
+            <img src="{{ resort.image_url }}" alt="{{ resort.name }}">
+
+            <div class="modern-resort-body">
+                <h3>{{ resort.name }}</h3>
+                <p>{{ resort.short_description }}</p>
+
+                <div class="resort-meta">
+                    <span>📍 {{ resort.district.name }}</span>
+                    <span>⭐ {{ resort.rating }}</span>
+                </div>
+
+                <a href="{% url 'resort_detail' resort.slug %}" class="view-modern">
+                    View Details
+                </a>
+            </div>
+        </div>
+        {% empty %}
+        <p>No featured resorts available. Add resorts from admin panel.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="home-section" id="experiences">
+    <div class="section-head">
+        <div>
+            <span>Kerala Experience</span>
+            <h2>Why Travellers Love Kerala</h2>
+        </div>
+    </div>
+
+    <div class="experience-grid">
+        <div class="experience-card">
+            <div>🌊</div>
+            <h3>Backwaters</h3>
+            <p>Peaceful houseboats, canals and village views across Alleppey and Kumarakom.</p>
+        </div>
+
+        <div class="experience-card">
+            <div>🌿</div>
+            <h3>Green Escapes</h3>
+            <p>Munnar tea gardens, Wayanad forests and cool hill station stays.</p>
+        </div>
+
+        <div class="experience-card">
+            <div>🍛</div>
+            <h3>Kerala Food</h3>
+            <p>Traditional sadya, seafood, Malabar flavours and homely hospitality.</p>
+        </div>
+    </div>
+</section>
+
+<section class="modern-cta">
+    <h2>Ready to Daksora?</h2>
+    <p>Start your journey with handpicked stays across God’s Own Country.</p>
+    <a href="{% url 'resort_list' %}">Start Exploring</a>
+</section>
+
+</div>
+
+{% endblock %}

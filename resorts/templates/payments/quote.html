@@ -1,0 +1,27 @@
+{% extends 'account/base.html' %}{% load static account_ui %}
+{% block title %}Accept package request · Daksora{% endblock %}
+{% block crumb %}Accept package request{% endblock %}
+{% block account_content %}
+<link rel="stylesheet" href="{% static 'css/payments.css' %}">
+<a class="pa-text-link" href="{% url 'package_request_queue' %}">← Manage package requests</a>
+<header class="pa-page-heading"><p class="pa-kicker">REVIEW & ACCEPT</p><h1>Make their trip happen.</h1><p>{{ enquiry.package.name }} · {{ enquiry.short_reference }}</p></header>
+<div class="dp-layout"><div><section class="pa-panel">
+  <h2>Confirm the final quote</h2>
+  {% if not enquiry.package.provider_id %}<p class="dp-notice"><strong>Assign a package manager here.</strong> Choose the provider account below. You can assign the manager and accept this request from this page.</p>{% else %}<p class="pa-muted">Package manager: {{ enquiry.package.provider.get_full_name|default:enquiry.package.provider.username }}</p>{% endif %}
+  <p class="dp-notice">Accept only after confirming availability, inclusions and any guide. The final price includes Daksora's 10% share. The client will then choose 10% advance or full payment.</p>
+  <form method="post" class="pa-edit-form dp-submit-once">{% csrf_token %}{{ form.non_field_errors }}
+    <div class="pa-form-grid">{% for field in form %}<div class="pa-field {% if field.name == 'operator_response' or field.name == 'provider' %}dp-wide{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>{{ field }}{{ field.errors }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}</div>{% endfor %}</div>
+    <div class="pa-form-actions"><a class="pa-text-link" href="{% url 'package_request_queue' %}">Back to requests</a><button class="pa-button" type="submit">Accept request & enable payment {% icon 'arrow' %}</button></div>
+  </form>
+</section></div><aside><section class="pa-panel">
+  <p class="pa-kicker">THE CLIENT'S REQUEST</p><h2>{{ enquiry.user.get_full_name|default:enquiry.user.username }}</h2>
+  <div class="dp-detail-grid"><div><small>Travel dates</small><strong>{{ enquiry.start_date|date:'d M Y' }} → {{ enquiry.estimate.end_date }}</strong></div><div><small>Group</small><strong>{{ enquiry.travellers }} travellers</strong></div></div>
+  <p><strong>Pickup:</strong> {{ enquiry.estimate.pickup }}<br><strong>Drop-off:</strong> {{ enquiry.estimate.dropoff }}</p>
+  {% if enquiry.guided_days %}<p><strong>Guide requested:</strong> {{ enquiry.guide.name }}<br>{{ enquiry.language }} · Days {{ enquiry.guided_days|join:', ' }}</p>{% else %}<p>Self-guided · no guide requested.</p>{% endif %}
+  {% if enquiry.notes %}<p class="dp-notice">{{ enquiry.notes|linebreaksbr }}</p>{% endif %}
+  <p><strong>Saved estimate: ₹{{ enquiry.estimate.total }}</strong></p>
+  <details class="dp-history"><summary>View requested itinerary</summary>{% for day in enquiry.estimate.itinerary %}<p><strong>Day {{ day.day }} · {{ day.title }}</strong><br>{{ day.route }}</p>{% endfor %}</details>
+  <p class="pa-muted">After acceptance, the client sees Review booking & pay in My package requests and receives an in-app update.</p>
+</section></aside></div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/payments.js' %}" defer></script>{% endblock %}

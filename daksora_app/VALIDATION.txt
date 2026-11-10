@@ -1,0 +1,20 @@
+CURRENT SOURCE REVIEW — 10 November 2026
+
+13 Dart files were checked for local/package import targets. All six declared
+assets exist. Ten XML files and nine Apple plist/entitlement files parse.
+Removed stale plugin metadata, the misplaced lib/pubspec.lock and an unused
+Android activity from the older package name.
+
+Flutter/Dart SDKs are not installed in this environment. No flutter pub get,
+flutter analyze, widget tests, native/web build or device execution was performed.
+These source checks do not establish that the app compiles.
+
+Run locally from daksora_app:
+flutter pub get
+flutter analyze
+flutter test
+flutter build apk --debug --dart-define=API_BASE_URL=http://10.0.2.2:8000
+
+Use an API address appropriate for your emulator/phone. Use HTTPS and your own
+application IDs/signing for release. Keep the root pubspec.lock produced by a
+successful local dependency resolution. This package contains no APK or IPA.

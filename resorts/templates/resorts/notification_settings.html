@@ -1,0 +1,330 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Notification Settings - Daksora{% endblock %}
+
+{% block content %}
+
+<div class="alerts-page">
+
+    <div class="alerts-hero">
+        <h1>Notification Settings</h1>
+        <p>Manage email alerts, booking updates, offers and device notifications.</p>
+    </div>
+
+    <form method="POST" class="alerts-box">
+        {% csrf_token %}
+
+        <label class="alert-card {% if profile.booking_updates %}active{% endif %}">
+            <div class="alert-left">
+                <div class="alert-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+
+                <div class="alert-content">
+                    <h3>Booking Updates</h3>
+                    <p>Receive notifications about booking confirmations and updates.</p>
+                </div>
+            </div>
+
+            <input type="checkbox"
+                   name="booking_updates"
+                   {% if profile.booking_updates %}checked{% endif %}
+                   hidden>
+
+            <button class="alert-toggle" type="button">
+                <span></span>
+            </button>
+        </label>
+
+        <label class="alert-card {% if profile.offer_notifications %}active{% endif %}">
+            <div class="alert-left">
+                <div class="alert-icon">
+                    <i class="fas fa-tags"></i>
+                </div>
+
+                <div class="alert-content">
+                    <h3>Offer Notifications</h3>
+                    <p>Get seasonal discounts and luxury resort offers.</p>
+                </div>
+            </div>
+
+            <input type="checkbox"
+                   name="offer_notifications"
+                   {% if profile.offer_notifications %}checked{% endif %}
+                   hidden>
+
+            <button class="alert-toggle" type="button">
+                <span></span>
+            </button>
+        </label>
+
+        <label class="alert-card {% if profile.email_alerts %}active{% endif %}">
+            <div class="alert-left">
+                <div class="alert-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+
+                <div class="alert-content">
+                    <h3>Email Alerts</h3>
+                    <p>Receive important account and reservation emails.</p>
+                </div>
+            </div>
+
+            <input type="checkbox"
+                   name="email_alerts"
+                   {% if profile.email_alerts %}checked{% endif %}
+                   hidden>
+
+            <button class="alert-toggle" type="button">
+                <span></span>
+            </button>
+        </label>
+
+        <label class="alert-card {% if profile.push_notifications %}active{% endif %}">
+            <div class="alert-left">
+                <div class="alert-icon">
+                    <i class="fas fa-mobile-screen-button"></i>
+                </div>
+
+                <div class="alert-content">
+                    <h3>Push Notifications</h3>
+                    <p>Get instant alerts directly on your device.</p>
+                </div>
+            </div>
+
+            <input type="checkbox"
+                   name="push_notifications"
+                   {% if profile.push_notifications %}checked{% endif %}
+                   hidden>
+
+            <button class="alert-toggle" type="button">
+                <span></span>
+            </button>
+        </label>
+
+        <div class="alerts-actions">
+            <button type="reset" class="reset-btn">
+                <i class="fas fa-rotate-left"></i>
+                Reset
+            </button>
+
+            <button type="submit" class="save-btn">
+                <i class="fas fa-circle-check"></i>
+                Save Preference
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.alerts-page{
+    max-width:920px;
+    margin:35px auto;
+    padding:18px;
+}
+
+.alerts-hero{
+    background:linear-gradient(135deg,#064e4e,#0f766e);
+    border-radius:28px;
+    padding:34px;
+    margin-bottom:24px;
+    color:white;
+    box-shadow:0 18px 45px rgba(0,0,0,.14);
+}
+
+.alerts-hero h1{
+    margin:0 0 10px;
+    font-size:38px;
+    font-family:'Marcellus',serif;
+}
+
+.alerts-hero p{
+    margin:0;
+    color:#d7fffb;
+    font-size:15px;
+    line-height:1.7;
+}
+
+.alerts-box{
+    background:white;
+    border-radius:30px;
+    padding:20px;
+    border:1px solid #dcefed;
+    box-shadow:0 18px 50px rgba(15,118,110,.10);
+}
+
+.alert-card{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:20px;
+    border-radius:24px;
+    background:#f8fbfb;
+    border:1px solid #dcefed;
+    margin-bottom:16px;
+    cursor:pointer;
+    transition:.3s ease;
+}
+
+.alert-card:hover{
+    transform:translateY(-2px);
+    border-color:#0f766e;
+}
+
+.alert-card.active{
+    background:#edfdf7;
+    border-color:#0f766e;
+    box-shadow:0 12px 30px rgba(15,118,110,.10);
+}
+
+.alert-left{
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.alert-icon{
+    width:56px;
+    height:56px;
+    min-width:56px;
+    border-radius:18px;
+    background:linear-gradient(135deg,#0f766e,#115e59);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:21px;
+}
+
+.alert-content h3{
+    margin:0 0 5px;
+    font-size:20px;
+    font-weight:800;
+    color:#052e2e;
+}
+
+.alert-content p{
+    margin:0;
+    font-size:14px;
+    color:#64748b;
+}
+
+.alert-toggle{
+    width:62px;
+    height:34px;
+    border:none;
+    border-radius:40px;
+    background:#cbd5e1;
+    position:relative;
+    cursor:pointer;
+    transition:.3s ease;
+    flex-shrink:0;
+}
+
+.alert-toggle span{
+    width:26px;
+    height:26px;
+    background:white;
+    border-radius:50%;
+    position:absolute;
+    top:4px;
+    left:4px;
+    transition:.3s ease;
+    box-shadow:0 4px 12px rgba(0,0,0,.18);
+}
+
+.alert-card.active .alert-toggle{
+    background:#0f766e;
+}
+
+.alert-card.active .alert-toggle span{
+    transform:translateX(28px);
+}
+
+.alerts-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:14px;
+    margin-top:8px;
+}
+
+.alerts-actions button{
+    border:none;
+    padding:13px 22px;
+    border-radius:15px;
+    cursor:pointer;
+    font-weight:800;
+    transition:.3s ease;
+}
+
+.reset-btn{
+    background:#eef2f7;
+    color:#334155;
+}
+
+.save-btn{
+    background:linear-gradient(135deg,#0f766e,#064e4e);
+    color:white;
+    box-shadow:0 12px 28px rgba(15,118,110,.18);
+}
+
+@media(max-width:768px){
+    .alerts-hero{
+        padding:26px;
+    }
+
+    .alerts-hero h1{
+        font-size:30px;
+    }
+
+    .alert-card{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .alerts-actions{
+        flex-direction:column;
+    }
+
+    .alerts-actions button{
+        width:100%;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+    document.querySelectorAll(".alert-card").forEach(function(card){
+
+        const checkbox = card.querySelector("input[type='checkbox']");
+        const toggle = card.querySelector(".alert-toggle");
+
+        card.addEventListener("click", function(e){
+
+            if(e.target.closest("button")){
+                e.preventDefault();
+            }
+
+            checkbox.checked = !checkbox.checked;
+            card.classList.toggle("active", checkbox.checked);
+        });
+
+        toggle.addEventListener("click", function(e){
+            e.preventDefault();
+        });
+
+    });
+
+});
+</script>
+{% endblock %}

@@ -1,0 +1,209 @@
+{% extends 'base.html' %}
+
+{% block title %}Cancellation Requests - Admin{% endblock %}
+
+{% block content %}
+
+<style>
+.cancel-admin-page{
+    min-height:80vh;
+    padding:45px 20px;
+    background:linear-gradient(135deg,#f6f3ea,#eef7f3);
+}
+
+.cancel-admin-container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.cancel-admin-header{
+    margin-bottom:28px;
+}
+
+.cancel-admin-header h1{
+    color:#0f3d35;
+    font-size:2.3rem;
+    margin-bottom:8px;
+}
+
+.cancel-admin-header p{
+    color:#64748b;
+}
+
+.cancel-table-box{
+    background:white;
+    border-radius:24px;
+    padding:25px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.08);
+    overflow-x:auto;
+}
+
+.cancel-table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:1000px;
+}
+
+.cancel-table th,
+.cancel-table td{
+    padding:15px;
+    text-align:left;
+    border-bottom:1px solid #e5e7eb;
+    vertical-align:middle;
+}
+
+.cancel-table th{
+    color:#0f3d35;
+    background:#f8fafc;
+    font-weight:800;
+}
+
+.cancel-table td{
+    color:#334155;
+    font-size:0.92rem;
+}
+
+.reason-box{
+    max-width:260px;
+    color:#64748b;
+    line-height:1.5;
+}
+
+.approve-btn,
+.reject-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    padding:9px 14px;
+    border-radius:14px;
+    text-decoration:none;
+    font-weight:800;
+    font-size:0.85rem;
+    margin:3px;
+}
+
+.approve-btn{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.reject-btn{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.empty-row{
+    text-align:center;
+    color:#64748b;
+    padding:30px;
+}
+
+body.dark-theme .cancel-admin-page{
+    background:#071f1b !important;
+}
+
+body.dark-theme .cancel-table-box{
+    background:#0b2b25 !important;
+    border:1px solid rgba(243,210,122,.18);
+}
+
+body.dark-theme .cancel-admin-header h1,
+body.dark-theme .cancel-table th{
+    color:#f3d27a !important;
+}
+
+body.dark-theme .cancel-admin-header p,
+body.dark-theme .cancel-table td,
+body.dark-theme .reason-box{
+    color:#d1d5db !important;
+}
+
+body.dark-theme .cancel-table th{
+    background:#08211d !important;
+}
+
+body.dark-theme .cancel-table th,
+body.dark-theme .cancel-table td{
+    border-bottom-color:rgba(243,210,122,.12) !important;
+}
+</style>
+
+<section class="cancel-admin-page">
+
+    <div class="cancel-admin-container">
+
+        <div class="cancel-admin-header">
+            <h1>Cancellation Requests</h1>
+            <p>Review customer cancellation requests and approve or reject them.</p>
+        </div>
+
+        <div class="cancel-table-box">
+
+            <table class="cancel-table">
+
+                <thead>
+                    <tr>
+                        <th>Booking Ref</th>
+                        <th>Customer</th>
+                        <th>Resort</th>
+                        <th>Room</th>
+                        <th>Paid</th>
+                        <th>Reason</th>
+                        <th>Requested On</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for booking in requests %}
+                    <tr>
+
+                        <td>{{ booking.booking_reference }}</td>
+
+                        <td>{{ booking.user.username }}</td>
+
+                        <td>{{ booking.resort.name }}</td>
+
+                        <td>{{ booking.room_type.name }}</td>
+
+                        <td>₹{{ booking.amount_paid }}</td>
+
+                        <td>
+                            <div class="reason-box">
+                                {{ booking.cancellation_reason }}
+                            </div>
+                        </td>
+
+                        <td>{{ booking.created_at|date:"d M Y" }}</td>
+
+                        <td>
+                            <form method="post" action="{% url 'approve_cancellation' booking.pk %}" style="display:inline">{% csrf_token %}<button type="submit" class="approve-btn">Approve</button></form>
+
+                            <form method="post" action="{% url 'reject_cancellation' booking.pk %}" style="display:inline">{% csrf_token %}<button type="submit" class="reject-btn">Reject</button></form>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="8" class="empty-row">
+                            No cancellation requests found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

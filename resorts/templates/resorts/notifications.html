@@ -1,0 +1,271 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+.notifications-page{
+    min-height: 80vh;
+    padding: 40px 20px;
+    background:
+        radial-gradient(circle at top left, rgba(255,215,0,0.08), transparent 25%),
+        linear-gradient(135deg, #f4f7f9 0%, #edf3f6 100%);
+}
+
+.notifications-container{
+    max-width: 950px;
+    margin: auto;
+}
+
+.notifications-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.notifications-title{
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #0f3d35;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+}
+
+.notifications-title i{
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg,#d4af37,#f3d27a);
+    color: #0f3d35;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    box-shadow: 0 10px 25px rgba(212,175,55,0.25);
+}
+
+.notification-count{
+    background: rgba(15,61,53,0.08);
+    color: #0f3d35;
+    padding: 10px 18px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.notification-card{
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 24px;
+    padding: 24px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    position: relative;
+    overflow: hidden;
+}
+
+.notification-card::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(to bottom,#d4af37,#f0c96a);
+}
+
+.notification-card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.10);
+}
+
+.notification-icon{
+    min-width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    background: linear-gradient(135deg,#0f3d35,#1d6657);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.3rem;
+    box-shadow: 0 10px 25px rgba(15,61,53,0.2);
+}
+
+.notification-content{
+    flex: 1;
+}
+
+.notification-message{
+    font-size: 1.05rem;
+    color: #1e293b;
+    line-height: 1.7;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.notification-time{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.notification-time i{
+    color: #d4af37;
+}
+
+.empty-notifications{
+    text-align: center;
+    padding: 90px 30px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 28px;
+    border: 1px solid rgba(255,255,255,0.6);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+}
+
+.empty-notifications-icon{
+    width: 110px;
+    height: 110px;
+    margin: auto auto 25px;
+    border-radius: 30px;
+    background: linear-gradient(135deg,#0f3d35,#1d6657);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f3d27a;
+    font-size: 2.8rem;
+    box-shadow: 0 15px 35px rgba(15,61,53,0.25);
+}
+
+.empty-notifications h3{
+    font-size: 1.9rem;
+    color: #0f3d35;
+    margin-bottom: 12px;
+}
+
+.empty-notifications p{
+    color: #64748b;
+    font-size: 1rem;
+    max-width: 500px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+@media (max-width:768px){
+
+    .notifications-page{
+        padding: 25px 15px;
+    }
+
+    .notifications-title{
+        font-size: 1.7rem;
+    }
+
+    .notifications-title i{
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+
+    .notification-card{
+        padding: 18px;
+        border-radius: 20px;
+    }
+
+    .notification-icon{
+        min-width: 52px;
+        height: 52px;
+        font-size: 1.1rem;
+    }
+
+    .notification-message{
+        font-size: 0.98rem;
+    }
+
+    .empty-notifications{
+        padding: 70px 20px;
+    }
+}
+</style>
+
+<div class="notifications-page">
+
+    <div class="notifications-container">
+
+        <div class="notifications-header">
+
+            <h2 class="notifications-title">
+                <i class="fas fa-bell"></i>
+                Notifications
+            </h2>
+
+            <div class="notification-count">
+                {{ notifications|length }} Notifications
+            </div>
+
+        </div>
+
+        {% for notification in notifications %}
+
+        <div class="notification-card">
+
+            <div class="notification-icon">
+                <i class="fas fa-envelope-open-text"></i>
+            </div>
+
+            <div class="notification-content">
+
+                <div class="notification-message">
+                    {{ notification.message }}
+                </div>
+
+                <div class="notification-time">
+                    <i class="fas fa-clock"></i>
+
+                    {% if notification.created_at %}
+                        {{ notification.created_at|timesince }} ago
+                    {% else %}
+                        Recently
+                    {% endif %}
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-notifications">
+
+            <div class="empty-notifications-icon">
+                <i class="fas fa-bell-slash"></i>
+            </div>
+
+            <h3>No Notifications Yet</h3>
+
+            <p>
+                You're all caught up. Booking updates, resort messages,
+                payment confirmations and manager alerts will appear here.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

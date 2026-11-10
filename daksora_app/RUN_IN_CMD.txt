@@ -1,0 +1,87 @@
+DAKSORA FLUTTER APP - WINDOWS COMMAND PROMPT
+
+Use Flutter stable 3.44 or newer. The Flutter SDK includes Dart.
+Install guide: https://docs.flutter.dev/install
+For Android also install Android Studio, its Android SDK and an emulator.
+This folder is Flutter source; it is not the Django backend or an installable APK.
+
+UPDATE AN EXISTING COPY
+
+1. Stop Flutter with Ctrl+C and back up your existing daksora_app folder.
+2. Extract the corrected app into a new folder. Open the folder that contains
+   pubspec.yaml in VS Code. Do not carry over .dart_tool, build, local.properties
+   or generated Flutter configuration files from the old copy.
+3. Keep Django running in another terminal. In the full Daksora project:
+
+call .venv\Scripts\activate.bat
+python manage.py runserver
+
+QUICK START - FROM THIS daksora_app FOLDER
+
+Start-Daksora-App.cmd
+
+This resolves dependencies and starts Chrome on port 5000 with the local Django
+backend at http://127.0.0.1:8000. Keep both terminal windows open.
+The launcher does not install or upgrade Flutter automatically.
+
+MANUAL COMMANDS - ONE AT A TIME FROM THIS FOLDER
+
+flutter --version
+flutter doctor -v
+flutter clean
+flutter pub get
+flutter analyze
+flutter test
+flutter run -d chrome --web-port 5000 --dart-define=API_BASE_URL=http://127.0.0.1:8000
+
+If flutter pub get says the Flutter SDK is too old, update your Flutter SDK using
+its official installation instructions, reopen CMD, and run the commands again.
+If 'flutter' is not recognized, add the installed Flutter SDK's bin directory to
+your user PATH and reopen CMD. Do not install Flutter inside the app source folder.
+If no pubspec.yaml is found, use cd to enter daksora_app first.
+
+ANDROID EMULATOR
+
+First start an emulator using Android Studio. In the Django terminal stop the
+server, then start the backend for LAN/emulator access:
+
+powershell -ExecutionPolicy Bypass -File .\Start-Daksora.ps1 -Lan
+
+In this app folder:
+
+flutter devices
+
+Use your actual device ID from that list. For an emulator named emulator-5554:
+
+Start-Daksora-App.cmd emulator-5554 http://10.0.2.2:8000
+
+PHYSICAL ANDROID PHONE
+
+Enable USB debugging, connect the phone and run flutter devices. Keep the phone
+and PC on the same Wi-Fi. Start Django with -Lan as above. Run ipconfig to find
+the PC's Wi-Fi IPv4 address. Replace both placeholders in this example:
+
+Start-Daksora-App.cmd YOUR_DEVICE_ID http://YOUR_PC_IPV4:8000
+
+HTTP is allowed only by the Android debug configuration for local development.
+Use an HTTPS Django backend for release builds and iOS device testing.
+An iOS app must be built and signed on macOS with Xcode.
+
+VALIDATION LIMIT
+
+The supplied source passed offline syntax and configuration checks. Flutter
+analysis, tests and Android/iOS compilation have not run successfully in the
+authoring environment. SDK setup was previously stopped by automatic approval
+review after a cloud-metadata request; that blocked setup was not retried.
+Run the local validation commands above before treating the app as build-ready.
+If a command fails, send its final error lines and the output of flutter --version.
+
+RELEASE IDENTITY
+
+The app now uses the development identifier com.example.daksora across Android,
+iOS, macOS and Linux. Windows uses daksora_app.exe; the visible brand is Daksora.
+These are placeholder identifiers, not store registrations. Choose your own
+unique release identifiers and signing credentials before publishing.
+Installing this over an older test app with a different application identifier
+creates a separate app; sign in again. Server-side accounts and bookings remain
+in your Django database.

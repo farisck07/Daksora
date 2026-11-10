@@ -1,0 +1,46 @@
+<div class="bill-row">
+    <span>Amount Paid</span>
+    <strong>₹{{ booking.amount_paid|floatformat:0 }}</strong>
+</div>
+
+<div class="bill-row">
+    <span>Due at Resort</span>
+    <strong>₹{{ booking.remaining_amount|floatformat:0 }}</strong>
+</div>
+
+<div class="bill-row">
+    <span>Total Amount</span>
+    <strong>₹{{ booking.total_price|floatformat:0 }}</strong>
+</div>
+
+{% if booking.discount_amount > 0 %}
+
+<div class="bill-row">
+    <span>Coupon Code</span>
+    <strong>{{ booking.coupon_code }}</strong>
+</div>
+
+<div class="bill-row">
+    <span>Discount</span>
+    <strong style="color:#16a34a;">
+        - ₹{{ booking.discount_amount|floatformat:0 }}
+    </strong>
+</div>
+
+<div class="bill-row total-row">
+    <span>Final Amount</span>
+    <strong>
+        ₹{{ booking.final_amount|floatformat:0 }}
+    </strong>
+</div>
+
+{% else %}
+
+<div class="bill-row total-row">
+    <span>Final Amount</span>
+    <strong>
+        ₹{{ booking.total_price|floatformat:0 }}
+    </strong>
+</div>
+
+{% endif %}

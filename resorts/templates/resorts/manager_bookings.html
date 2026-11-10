@@ -1,0 +1,837 @@
+{% extends 'base.html' %}
+{% load l10n %}
+
+{% block title %}Manager Dashboard{% endblock %}
+
+{% block content %}<div class="ds-wrap" style="padding-top:24px"><a class="pa-button" href="{% url 'provider_payments' %}">Payment collection & settlement dashboard →</a><p>For advance payments collect only the Due at Resort amount. For Paid in Full collect ₹0 from the guest.</p></div>
+
+
+<style>
+.manager-page{
+    min-height:100vh;
+    background:#f5f4ef;
+    padding:55px 20px 80px;
+}
+
+.manager-wrap{
+    max-width:1350px;
+    margin:auto;
+}
+
+.manager-hero{
+    background:
+        radial-gradient(circle at top right, rgba(214,161,61,.22), transparent 32%),
+        linear-gradient(135deg,#063f37,#0f6f87);
+    border-radius:34px;
+    padding:46px;
+    color:white;
+    box-shadow:0 24px 70px rgba(15,23,42,.16);
+    margin-bottom:30px;
+}
+
+.manager-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:rgba(255,255,255,.13);
+    padding:10px 18px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:900;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-bottom:18px;
+}
+
+.manager-hero h1{
+    font-family:'Marcellus','Playfair Display',serif;
+    font-size:52px;
+    line-height:1.08;
+    margin-bottom:12px;
+}
+
+.manager-hero h1 span{
+    color:#f7c873;
+}
+
+.manager-hero p{
+    max-width:780px;
+    color:#dceff1;
+    font-size:17px;
+    line-height:1.8;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-bottom:30px;
+}
+
+.stat-card{
+    background:white;
+    border-radius:26px;
+    padding:24px;
+    border:1px solid #e5e7eb;
+    box-shadow:0 16px 40px rgba(15,23,42,.07);
+}
+
+.stat-icon{
+    width:50px;
+    height:50px;
+    border-radius:17px;
+    background:#0f766e;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    margin-bottom:16px;
+}
+
+.stat-card h3{
+    color:#073f37;
+    font-size:34px;
+    margin-bottom:5px;
+}
+
+.stat-card p{
+    color:#64748b;
+    font-weight:700;
+}
+
+.manager-section{
+    background:white;
+    border-radius:30px;
+    padding:30px;
+    border:1px solid #e5e7eb;
+    box-shadow:0 18px 45px rgba(15,23,42,.07);
+    margin-bottom:30px;
+}
+
+.section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    margin-bottom:24px;
+}
+
+.section-head h2{
+    font-family:'Marcellus','Playfair Display',serif;
+    color:#073f37;
+    font-size:34px;
+}
+
+.section-head p{
+    color:#64748b;
+    margin-top:6px;
+}
+
+/* ROOM SECTION TOP */
+
+.room-management-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    margin-bottom:28px;
+    flex-wrap:wrap;
+}
+
+.room-management-top h2{
+    font-size:46px;
+    line-height:1.1;
+    margin-bottom:10px;
+    color:#073f37;
+    font-family:'Marcellus','Playfair Display',serif;
+}
+
+.room-management-top p{
+    color:#64748b;
+    font-size:17px;
+}
+
+.add-room-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:16px 26px;
+    border-radius:999px;
+    background:linear-gradient(135deg,#0f766e,#0b5f58);
+    color:white;
+    text-decoration:none;
+    font-weight:900;
+    font-size:15px;
+    box-shadow:0 14px 35px rgba(15,118,110,.25);
+    transition:.3s ease;
+}
+
+.add-room-btn:hover{
+    transform:translateY(-2px);
+    color:white;
+    box-shadow:0 20px 40px rgba(15,118,110,.35);
+}
+
+/* PREMIUM ROOM CARDS - FULLY ALIGNED */
+
+.room-management-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:28px;
+    align-items:stretch;
+    margin-top:22px;
+}
+
+.room-card{
+    background:#fff;
+    border-radius:30px;
+    overflow:hidden;
+    border:1px solid #dce7e5;
+    box-shadow:0 18px 45px rgba(15,23,42,.08);
+    display:flex;
+    flex-direction:column;
+    height:100%;
+}
+
+.room-card-header{
+    background:
+        radial-gradient(circle at top right, rgba(255,255,255,.08), transparent 30%),
+        linear-gradient(135deg,#064e46,#0f766e);
+    padding:30px;
+    height:170px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    box-sizing:border-box;
+}
+
+.room-header-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:18px;
+    height:100%;
+}
+
+.room-card-header h3{
+    font-family:'Playfair Display','Marcellus',serif;
+    font-size:30px;
+    line-height:1.05;
+    color:#fff;
+    margin:0;
+    max-width:70%;
+    min-height:64px;
+    display:flex;
+    align-items:flex-start;
+}
+
+.room-card-header span{
+    color:#d7ece8;
+    font-size:15px;
+    line-height:1.7;
+    margin-top:14px;
+    display:block;
+}
+
+.room-status{
+    background:#dff8e7;
+    color:#166534;
+    padding:10px 18px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:800;
+    white-space:nowrap;
+    flex-shrink:0;
+}
+
+.room-status.closed{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.room-form{
+    padding:28px;
+    display:flex;
+    flex-direction:column;
+    flex:1;
+    background:#fff;
+}
+
+.form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin-bottom:24px;
+}
+
+.form-group{
+    width:100%;
+    min-width:0;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:10px;
+    color:#64748b;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.6px;
+    text-transform:uppercase;
+}
+
+.form-group input,
+.form-group select{
+    width:100%;
+    height:62px;
+    border-radius:20px;
+    border:1px solid #cbd5e1;
+    background:#f8fafc;
+    padding:0 18px;
+    font-size:16px;
+    font-weight:700;
+    color:#0f172a;
+    outline:none;
+    box-sizing:border-box;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+    border-color:#0f766e;
+    background:#fff;
+    box-shadow:0 0 0 4px rgba(15,118,110,.10);
+}
+
+.availability-group{
+    margin-bottom:28px;
+}
+
+.update-room-btn{
+    margin-top:auto;
+    width:100%;
+    height:60px;
+    border:none;
+    border-radius:999px;
+    background:linear-gradient(135deg,#d6a13d,#c68d27);
+    color:#fff;
+    font-size:17px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.3s ease;
+    box-shadow:0 14px 30px rgba(214,161,61,.25);
+}
+
+.update-room-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 18px 35px rgba(214,161,61,.35);
+}
+
+@media(max-width:1200px){
+    .room-management-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:768px){
+    .room-management-grid{
+        grid-template-columns:1fr;
+    }
+
+    .room-card-header{
+        min-height:auto;
+        padding:28px 24px;
+    }
+
+    .room-card-header h3{
+        font-size:30px;
+        max-width:100%;
+    }
+
+    .room-header-top{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .room-form{
+        padding:24px;
+    }
+
+    .form-row{
+        grid-template-columns:1fr;
+        gap:18px;
+        margin-bottom:18px;
+    }
+
+    .form-group input,
+    .form-group select{
+        height:58px;
+    }
+}
+
+/* BOOKINGS TABLE */
+
+.table-wrap{
+    overflow-x:auto;
+    border-radius:24px;
+    border:1px solid #e5e7eb;
+}
+
+.booking-table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:900px;
+}
+
+.booking-table th{
+    background:#0f6f87;
+    color:white;
+    text-align:left;
+    padding:18px;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.6px;
+}
+
+.booking-table td{
+    padding:18px;
+    border-bottom:1px solid #edf2f7;
+    color:#334155;
+}
+
+.customer-name{
+    font-weight:900;
+    color:#17201f;
+}
+
+.resort-name{
+    color:#0f6f87;
+    font-weight:900;
+}
+
+.total-price{
+    color:#075f5b;
+    font-weight:900;
+}
+
+.status{
+    display:inline-block;
+    padding:8px 13px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:900;
+    text-transform:capitalize;
+}
+
+.status.pending{
+    background:#fff7e6;
+    color:#b7791f;
+}
+
+.status.confirmed{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.status.cancelled{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.status.completed{
+    background:#dbeafe;
+    color:#1d4ed8;
+}
+
+.empty-bookings{
+    padding:60px 25px;
+    text-align:center;
+}
+
+.empty-bookings i{
+    font-size:56px;
+    color:#94a3b8;
+    margin-bottom:18px;
+}
+
+.empty-bookings h3{
+    font-family:'Marcellus','Playfair Display',serif;
+    font-size:32px;
+    color:#073f37;
+}
+
+.empty-bookings p{
+    color:#64748b;
+    margin-top:8px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+    .stats-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .room-management-grid{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:768px){
+
+    .table-wrap{
+        overflow:visible !important;
+        border:none !important;
+        background:transparent !important;
+        border-radius:0 !important;
+    }
+
+    .booking-table,
+    .booking-table thead,
+    .booking-table tbody,
+    .booking-table th,
+    .booking-table td,
+    .booking-table tr{
+        display:block !important;
+        width:100% !important;
+    }
+
+    .booking-table{
+        min-width:100% !important;
+        background:transparent !important;
+        border-collapse:separate !important;
+    }
+
+    .booking-table thead{
+        display:none !important;
+    }
+
+    .booking-table tbody{
+        display:grid !important;
+        gap:16px !important;
+    }
+
+    .booking-table tr{
+        background:#ffffff !important;
+        border-radius:24px !important;
+        padding:20px !important;
+        box-shadow:0 12px 32px rgba(15,23,42,.08) !important;
+        border:1px solid #e5e7eb !important;
+        margin:0 !important;
+    }
+
+    .booking-table td{
+        border:none !important;
+        padding:10px 0 !important;
+        display:flex !important;
+        justify-content:space-between !important;
+        align-items:flex-start !important;
+        gap:18px !important;
+        font-size:14px !important;
+        line-height:1.45 !important;
+        text-align:right !important;
+    }
+
+    .booking-table td::before{
+        flex-shrink:0 !important;
+        font-weight:900 !important;
+        color:#0f766e !important;
+        font-size:12px !important;
+        text-transform:uppercase !important;
+        letter-spacing:.6px !important;
+        text-align:left !important;
+    }
+
+    .booking-table td:nth-child(1)::before{ content:"Customer"; }
+    .booking-table td:nth-child(2)::before{ content:"Resort"; }
+    .booking-table td:nth-child(3)::before{ content:"Room"; }
+    .booking-table td:nth-child(4)::before{ content:"Check In"; }
+    .booking-table td:nth-child(5)::before{ content:"Check Out"; }
+    .booking-table td:nth-child(6)::before{ content:"Status"; }
+    .booking-table td:nth-child(7)::before{ content:"Total"; }
+
+    .customer-name,
+    .resort-name,
+    .total-price{
+        text-align:right !important;
+        max-width:58% !important;
+        word-break:break-word !important;
+    }
+
+    .resort-name{
+        color:#073f37 !important;
+    }
+
+    .total-price{
+        font-size:18px !important;
+    }
+
+    .status{
+        font-size:11px !important;
+        padding:7px 12px !important;
+        white-space:nowrap !important;
+    }
+}
+
+@media(max-width:700px){
+    .manager-page{
+        padding:30px 16px 60px;
+    }
+
+    .manager-hero{
+        padding:32px 24px;
+        border-radius:28px;
+    }
+
+    .manager-hero h1{
+        font-size:38px;
+    }
+
+    .stats-grid{
+        grid-template-columns:1fr 1fr;
+        gap:12px;
+    }
+
+    .stat-card{
+        padding:18px;
+        border-radius:22px;
+    }
+
+    .stat-card h3{
+        font-size:28px;
+    }
+
+    .manager-section{
+        padding:22px;
+        border-radius:26px;
+    }
+
+    .section-head{
+        display:block;
+    }
+
+    .section-head h2{
+        font-size:30px;
+    }
+
+    .room-management-top{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .room-management-top h2{
+        font-size:36px;
+    }
+
+    .room-management-top p{
+        font-size:15px;
+    }
+
+    .add-room-btn{
+        width:100%;
+    }
+
+    .empty-bookings{
+        padding:38px 18px !important;
+    }
+
+    .empty-bookings h3{
+        font-size:26px !important;
+    }
+}
+@media(max-width:768px){.manager-hero h1{overflow-wrap:anywhere}.booking-table td{overflow-wrap:anywhere}.booking-table td>*{min-width:0;max-width:100%}}
+</style>
+
+
+<section class="manager-page">
+    <div class="manager-wrap">
+
+        <div class="manager-hero">
+            <span class="manager-badge">
+                <i class="fa-solid fa-hotel"></i>
+                Resort Manager Panel
+            </span>
+
+            <h1>
+                Welcome Back,
+                <span>{{ request.user.username }}</span>
+            </h1>
+
+            <p>
+                Manage your resort bookings, room prices, room availability and customer reservations from one premium dashboard.
+            </p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                <h3>{{ bookings|length }}</h3>
+                <p>Total Bookings</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-hotel"></i></div>
+                <h3>{{ managed_resorts|length }}</h3>
+                <p>Your Resorts</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-bed"></i></div>
+                <h3>{{ room_types|length }}</h3>
+                <p>Room Types</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                <h3>₹{{ total_revenue|floatformat:0 }}</h3>
+                <p>Confirmed booking value</p>
+            </div>
+        </div>
+
+        <div class="manager-section">
+            <div class="room-management-top">
+                <div>
+                    <h2>Room Pricing & Availability</h2>
+                    <p>Update room price, total rooms and availability status.</p>
+                </div>
+
+                <a href="/manager/rooms/add/" class="add-room-btn">
+                    <i class="fas fa-plus"></i>
+                    Add New Room
+                </a>
+            </div>
+
+            <div class="room-management-grid">
+                {% for room in room_types %}
+                <div class="room-card">
+
+                    <div class="room-card-header">
+
+                        <div class="room-header-top">
+
+                            <div>
+                                <h3>{{ room.name }}</h3>
+                                <span>{{ room.resort.name }}</span>
+                            </div>
+
+                            {% if room.is_available %}
+                                <div class="room-status available">Available</div>
+                            {% else %}
+                                <div class="room-status closed">Closed</div>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                    <form method="POST" action="{% url 'manager_update_room' room.id %}" class="room-form">
+                        {% csrf_token %}
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label>Price / Night</label>
+                                <input
+                                    type="number"
+                                    name="price_per_night"
+                                    value="{{ room.price_per_night|unlocalize }}"
+                                    min="0.01" step="0.01"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label>Total Rooms</label>
+                                <input
+                                    type="number"
+                                    name="total_rooms"
+                                    value="{{ room.total_rooms }}"
+                                    min="0"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                        <div class="form-group availability-group">
+                            <label>Availability</label>
+                            <select name="is_available">
+                                <option value="true" {% if room.is_available %}selected{% endif %}>
+                                    Available for Booking
+                                </option>
+                                <option value="false" {% if not room.is_available %}selected{% endif %}>
+                                    Not Available
+                                </option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="update-room-btn">
+                            Update Room
+                        </button>
+
+                    </form>
+
+                </div>
+{% empty %}
+                <div class="empty-bookings">
+                    <i class="fa-solid fa-bed"></i>
+                    <h3>No rooms found</h3>
+                    <p>No room types are assigned to your resorts.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="manager-section">
+            <div class="section-head">
+                <div>
+                    <h2>Recent Customer Bookings</h2>
+                    <p>Bookings made only for resorts managed by you.</p>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table class="booking-table">
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Resort</th>
+                            <th>Room</th>
+                            <th>Check In</th>
+                            <th>Check Out</th>
+                            <th>Status</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for booking in bookings %}
+                        <tr>
+                            <td class="customer-name">{{ booking.user.username }}</td>
+                            <td class="resort-name">{{ booking.resort.name }}</td>
+                            <td>{{ booking.room_type.name }}</td>
+                            <td>{{ booking.check_in }}</td>
+                            <td>{{ booking.check_out }}</td>
+                            <td><span class="status {{ booking.status }}">{{ booking.status }}</span></td>
+                            <td class="total-price">₹{{ booking.final_amount }}<br><small>{{ booking.payment_account.get_payment_status_display }}<br>Collect from guest: ₹{{ booking.payment_account.due_to_provider|default:'0.00' }}<br>Settlement: ₹{{ booking.payment_account.settlement.amount|default:'0.00' }} · {{ booking.payment_account.settlement.get_status_display|default:'Not applicable' }}</small></td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="7">
+                                <div class="empty-bookings">
+                                    <i class="fas fa-calendar-times"></i>
+                                    <h3>No bookings found</h3>
+                                    <p>No customers have booked your resort yet.</p>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

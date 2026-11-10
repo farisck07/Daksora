@@ -1,0 +1,111 @@
+CURRENT SOURCE REVIEW: read START_HERE.md first.
+Migration 0026 and the updated verification/input-validation fixes are included.
+
+DAKSORA — VS CODE / WINDOWS POWERSHELL
+
+Open the extracted Daksora folder in VS Code. Open Terminal > New Terminal.
+Use Python 3.12 or newer and Flutter stable 3.44 or newer (Dart is included).
+
+FOLDERS IN THIS VERSION
+
+Daksora_resort = Django settings, URLs, WSGI and ASGI.
+daksora_app = Flutter source (Dart package name: daksora_app).
+resorts = Django models, views and existing migrations; keep this name.
+
+If replacing an older project, read FOLDER_RENAME_FIX.txt first. Preserve your
+current db.sqlite3, .env and media folder instead of overwriting them with the ZIP.
+
+QUICK START
+
+powershell -ExecutionPolicy Bypass -File .\Start-Daksora.ps1 -Setup -CreateSuperuser
+
+NEXT START
+
+powershell -ExecutionPolicy Bypass -File .\Start-Daksora.ps1
+
+MANUAL COMMANDS (one command at a time)
+
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+if (Test-Path db.sqlite3) { Copy-Item db.sqlite3 ("db.sqlite3.backup-" + (Get-Date -Format "yyyyMMdd-HHmmss")) }
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py seed_daksora
+.\.venv\Scripts\python.exe manage.py seed_packages
+.\.venv\Scripts\python.exe manage.py createsuperuser
+.\.venv\Scripts\python.exe manage.py check
+.\.venv\Scripts\python.exe manage.py runserver
+
+Do not copy .env.example over an existing configured .env.
+No database is included. The conditional backup command preserves an existing local database.
+
+WEBSITE: http://127.0.0.1:8000/
+ADMIN:   http://127.0.0.1:8000/admin/
+
+Log in > select a state > explore stays, places and maps.
+Admin can add and edit real properties, attraction photos, entry fees and map coordinates.
+Press Ctrl+C to stop the server.
+
+FLUTTER APP — SECOND TERMINAL (keep Django running)
+
+Windows CMD shortcut from the main Daksora folder:
+Start-Daksora-App.cmd
+
+In PowerShell use:
+.\Start-Daksora-App.cmd
+
+For full CMD and Android device instructions, see daksora_app\RUN_IN_CMD.txt.
+Manual Flutter commands:
+
+cd daksora_app
+flutter doctor
+flutter pub get
+dart run flutter_launcher_icons
+flutter analyze
+flutter test
+
+Run in Chrome on this computer:
+flutter run -d chrome --web-port 5000 --dart-define=API_BASE_URL=http://127.0.0.1:8000
+
+Run in an Android emulator:
+flutter devices
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000
+
+For an Android emulator or a real phone, start Django with LAN enabled:
+powershell -ExecutionPolicy Bypass -File .\Start-Daksora.ps1 -Lan
+
+For a physical Android phone on the same Wi-Fi, replace YOUR_PC_IPV4 with your
+computer's IPv4 address from ipconfig. 127.0.0.1 on the phone means the phone itself.
+flutter run --dart-define=API_BASE_URL=http://YOUR_PC_IPV4:8000
+
+If Windows Firewall asks, allow the local development server on your private network.
+Android debug builds allow HTTP for local testing. Release apps need an HTTPS API.
+Use an HTTPS API for iOS device testing; no unrestricted iOS HTTP exception is included.
+Update CORS_ALLOWED_ORIGINS in .env if you choose a different Flutter web port.
+
+BUILD COMMANDS (after local validation)
+
+flutter build web --dart-define=API_BASE_URL=https://YOUR_API_HOST
+flutter build apk --release --dart-define=API_BASE_URL=https://YOUR_API_HOST
+
+Replace YOUR_API_HOST with your actual deployed Django API host. It does not exist yet.
+Release Android signing in the supplied project still needs your production keystore.
+No APK/IPA is included; see TESTING.md for the build-validation limitation.
+
+PYTHON TESTS — FROM THE MAIN DAKSORA FOLDER
+
+.\.venv\Scripts\python.exe manage.py test resorts
+
+NO PAYMENT KEYS?
+
+You can browse, register, select states and create unpaid requests. Requests will not
+be confirmed as paid. Enter newly generated Razorpay test keys in .env to test checkout.
+Sample listings cannot be booked. Use your genuine property records for booking tests.
+
+ADDING SAMPLE STAYS TO A CLEAN DATABASE
+
+.\.venv\Scripts\python.exe manage.py seed_daksora --demo
+.\.venv\Scripts\python.exe manage.py seed_packages
+
+Do not run the legacy seed_data command for the Daksora catalog.

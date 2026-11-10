@@ -1,0 +1,366 @@
+{% extends 'base.html' %}
+
+{% block title %}Request Cancellation - Daksora{% endblock %}
+
+{% block content %}
+
+<style>
+
+.cancel-page{
+    min-height:80vh;
+    padding:60px 20px;
+    background:#f5f4ef;
+}
+
+.cancel-card{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    border-radius:30px;
+    padding:35px;
+    box-shadow:0 20px 55px rgba(0,0,0,.10);
+}
+
+.cancel-header{
+    background:linear-gradient(135deg,#7f1d1d,#dc2626);
+    color:white;
+    border-radius:24px;
+    padding:28px;
+    margin-bottom:25px;
+}
+
+.cancel-header h1{
+    margin:0 0 8px;
+    font-size:34px;
+    font-family:'Marcellus',serif;
+}
+
+.cancel-header p{
+    margin:0;
+    color:#fee2e2;
+}
+
+.cancel-info{
+    background:#f8fafc;
+    border-radius:20px;
+    padding:20px;
+    margin-bottom:22px;
+    border:1px solid #e5e7eb;
+}
+
+.cancel-info p{
+    margin:8px 0;
+    color:#334155;
+}
+
+.cancel-info strong{
+    color:#0f3d35;
+}
+
+.refund-note{
+    padding:16px 18px;
+    border-radius:18px;
+    font-weight:800;
+    margin-bottom:22px;
+    line-height:1.5;
+}
+
+.refund-note.success{
+    background:#dcfce7;
+    color:#166534;
+    border:1px solid #bbf7d0;
+}
+
+.refund-note.warning{
+    background:#fee2e2;
+    color:#991b1b;
+    border:1px solid #fecaca;
+}
+
+.refund-note i{
+    margin-right:8px;
+}
+
+.cancel-policy{
+    background:#fff7ed;
+    border:1px solid #fed7aa;
+    border-radius:18px;
+    padding:18px;
+    margin-bottom:24px;
+}
+
+.cancel-policy h3{
+    margin:0 0 12px;
+    color:#9a3412;
+    font-size:18px;
+}
+
+.cancel-policy ul{
+    margin:0;
+    padding-left:20px;
+}
+
+.cancel-policy li{
+    margin-bottom:8px;
+    color:#7c2d12;
+}
+
+.cancel-form label{
+    display:block;
+    font-weight:800;
+    color:#334155;
+    margin-bottom:10px;
+}
+
+.cancel-form textarea{
+    width:100%;
+    min-height:150px;
+    border:1px solid #d1d5db;
+    border-radius:18px;
+    padding:16px;
+    resize:vertical;
+    font-size:15px;
+    outline:none;
+    transition:.3s;
+}
+
+.cancel-form textarea:focus{
+    border-color:#dc2626;
+    box-shadow:0 0 0 4px rgba(220,38,38,.12);
+}
+
+.cancel-actions{
+    display:flex;
+    gap:14px;
+    margin-top:24px;
+    flex-wrap:wrap;
+}
+
+.cancel-submit,
+.cancel-back{
+    border:none;
+    padding:14px 22px;
+    border-radius:16px;
+    font-weight:800;
+    text-decoration:none;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.cancel-submit{
+    background:linear-gradient(135deg,#dc2626,#7f1d1d);
+    color:white;
+}
+
+.cancel-submit:hover{
+    transform:translateY(-2px);
+}
+
+.cancel-back{
+    background:#eef2f7;
+    color:#334155;
+}
+
+.cancel-back:hover{
+    background:#dbe4ef;
+}
+
+body.dark-theme .cancel-page{
+    background:#071f1b !important;
+}
+
+body.dark-theme .cancel-card,
+body.dark-theme .cancel-info{
+    background:#0b2b25 !important;
+    border-color:rgba(243,210,122,.18) !important;
+}
+
+body.dark-theme .cancel-policy{
+    background:#3f1d0f !important;
+    border-color:#7c2d12 !important;
+}
+
+body.dark-theme .cancel-policy h3,
+body.dark-theme .cancel-policy li{
+    color:#fed7aa !important;
+}
+
+body.dark-theme .cancel-info p,
+body.dark-theme .cancel-form label{
+    color:#d1d5db !important;
+}
+
+body.dark-theme .cancel-info strong{
+    color:#f3d27a !important;
+}
+
+body.dark-theme .cancel-form textarea{
+    background:#08211d !important;
+    color:#fff !important;
+    border-color:rgba(243,210,122,.15) !important;
+}
+
+@media(max-width:600px){
+
+    .cancel-page{
+        padding:30px 12px;
+    }
+
+    .cancel-card{
+        padding:22px;
+        border-radius:24px;
+    }
+
+    .cancel-header{
+        padding:22px;
+    }
+
+    .cancel-header h1{
+        font-size:28px;
+    }
+
+    .cancel-actions{
+        flex-direction:column;
+    }
+
+    .cancel-submit,
+    .cancel-back{
+        width:100%;
+        text-align:center;
+    }
+}
+
+</style>
+
+<section class="cancel-page">
+
+    <div class="cancel-card">
+
+        <div class="cancel-header">
+
+            <h1>Request Cancellation</h1>
+
+            <p>
+                Submit your cancellation request.
+                Admin will review your booking.
+            </p>
+
+        </div>
+
+        <div class="cancel-info">
+
+            <p>
+                <strong>Booking Ref:</strong>
+                {{ booking.booking_reference }}
+            </p>
+
+            <p>
+                <strong>Resort:</strong>
+                {{ booking.resort.name }}
+            </p>
+
+            <p>
+                <strong>Room:</strong>
+                {{ booking.room_type.name }}
+            </p>
+
+            <p>
+                <strong>Check-in:</strong>
+                {{ booking.check_in }}
+            </p>
+
+            <p>
+                <strong>Check-out:</strong>
+                {{ booking.check_out }}
+            </p>
+
+            <p>
+                <strong>Paid Amount:</strong>
+                ₹{{ booking.amount_paid }}
+            </p>
+
+        </div>
+
+        {% if refund_available %}
+
+        <div class="refund-note success">
+
+            <i class="fas fa-circle-check"></i>
+
+            Refund available:
+            You are cancelling within 24 hours of payment.
+
+        </div>
+
+        {% else %}
+
+        <div class="refund-note warning">
+
+            <i class="fas fa-circle-xmark"></i>
+
+            Refund not available:
+            More than 24 hours passed after payment.
+
+        </div>
+
+        {% endif %}
+
+        <div class="cancel-policy">
+
+            <h3>
+                Cancellation Policy
+            </h3>
+
+            <ul>
+                <li>Refund available only within 24 hours of payment.</li>
+
+                <li>Cancellation after 24 hours will not receive refund.</li>
+
+                <li>Refund processing may take 5-7 business days.</li>
+
+                <li>Admin approval required for all cancellations.</li>
+            </ul>
+
+        </div>
+
+        <form method="POST" class="cancel-form">
+
+            {% csrf_token %}
+
+            <label>
+                Cancellation Reason
+            </label>
+
+            <textarea
+                name="reason"
+                placeholder="Explain why you want to cancel this booking..."
+                required
+            ></textarea>
+
+            <div class="cancel-actions">
+
+                <button type="submit" class="cancel-submit">
+
+                    <i class="fas fa-ban"></i>
+
+                    Submit Cancellation Request
+
+                </button>
+
+                <a href="{% url 'my_bookings' %}" class="cancel-back">
+
+                    <i class="fas fa-arrow-left"></i>
+
+                    Back to My Bookings
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

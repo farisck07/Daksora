@@ -1,0 +1,31 @@
+{% extends 'account/base.html' %}
+{% block title %}My package requests · Daksora{% endblock %}
+{% block crumb %}Package requests{% endblock %}
+{% block account_content %}
+<section class="pa-travel-content">
+  <p class="ds-eyebrow">YOUR NEXT CHAPTER</p><h1>My package requests.</h1>
+  <p class="ds-lead">Review your route and guide, then pay 10% advance or the full amount when your provider approves the final quote.</p>
+  <div class="ds-grid">
+    {% for e in enquiries %}
+    <article class="ds-card"><div class="ds-card-copy">
+      <p class="ds-eyebrow">{{ e.short_reference }} · {{ e.get_status_display }}</p>
+      <h3>{{ e.estimate.package_name }}</h3>
+      <p>{{ e.start_date }} → {{ e.estimate.end_date }}<br>{{ e.travellers }} travellers · {{ e.estimate.nights }} nights</p>
+      <p>{% if e.estimate.guide %}{{ e.estimate.guide.name }} · {{ e.language }}<br>Guiding days: {{ e.guided_days|join:', ' }}{% else %}Self-guided{% endif %}</p>
+      {% with account=e.payment_account %}
+      {% if account %}
+        <p><strong>{{ account.get_payment_status_display }}</strong>{% if account.amount_paid or account.verified %}<br>Paid online ₹{{ account.amount_paid }} · Due to Provider ₹{{ account.due_to_provider }}{% elif account.status == 'pending' %}<br>Choose Pay 10% Advance or Pay Full Amount.{% endif %}</p>
+        <div class="ds-card-bottom"><strong>₹{{ account.final_amount }}<small>approved group total</small></strong><a href="{% url 'payment_summary' account.pk %}">{% if account.verified or account.amount_paid %}Booking & receipt{% elif account.status == 'pending' %}Review booking & pay{% else %}View booking status{% endif %} ↗</a></div>
+        <p><a class="ds-text-link" href="{% url 'package_request_detail' e.pk %}">View itinerary & guide ↗</a></p>
+      {% else %}
+        <p class="ds-caption">Awaiting provider approval. Then choose Pay 10% Advance or Pay Full Amount.</p>
+        <div class="ds-card-bottom"><strong>₹{{ e.estimate.total|floatformat:0 }}<small>saved group estimate</small></strong><a href="{% url 'package_request_detail' e.pk %}">View request ↗</a></div>
+      {% endif %}
+      {% endwith %}
+    </div></article>
+    {% empty %}
+      <div class="ds-empty"><h3>Your next journey is waiting.</h3><p>Pick a package and request your final quote.</p><a class="ds-button" href="{% url 'package_list' %}">Explore packages ↗</a></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

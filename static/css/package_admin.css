@@ -1,0 +1,4 @@
+/* Keep wide itinerary editing tables inside the admin content area. */
+.inline-group{max-width:100%;overflow-x:auto}
+.inline-group .tabular{max-width:100%;overflow-x:auto}
+#content-main, #content-main form{min-width:0}

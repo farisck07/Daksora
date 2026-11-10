@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Travel packages · Daksora{% endblock %}
+{% block content %}
+<section class="ds-wrap ds-section">
+ <div class="ds-section-head"><div><p class="ds-eyebrow">A WHOLE JOURNEY, THOUGHT THROUGH</p><h1>One state.<br><em>Eight discoveries.</em></h1></div><p class="ds-lead">Choose a route, set your group size and add your guide. See the cost from pickup to your final drop-off.</p></div>
+ <form class="ds-filter" method="get"><label>Choose a state<select name="state"><option value="all">All destinations</option>{% for state in travel_states %}<option value="{{ state.slug }}" {% if current_state.pk == state.pk %}selected{% endif %}>{{ state.name }}</option>{% endfor %}</select></label><button class="ds-button">Explore packages ↗</button><a class="ds-text-link" href="{% url 'guide_list' %}">Meet your guide options</a></form>
+ <p class="ds-caption">Planning estimates in INR. Card prices assume 2 travellers, twin sharing and a guide for every day. Availability and final operator prices are confirmed after your request.</p>
+ <div class="ds-grid ds-package-grid">
+ {% for p in packages %}<article class="ds-card"><a class="ds-card-image" href="{% url 'package_detail' p.slug %}"><img src="{{ p.photo_url }}" alt="{{ p.state.name }} destination" loading="lazy"><span class="ds-badge">{{ p.duration_days }} days · {{ p.nights }} nights · {{ p.stop_count }} stops</span><span class="ds-card-arrow">↗</span></a><div class="ds-card-copy"><p class="ds-eyebrow">{{ p.state.name }} · PRIVATE GROUP ROUTE</p><h3><a href="{% url 'package_detail' p.slug %}">{{ p.name }}</a></h3><p>{{ p.summary }}</p><p class="ds-route-label">{{ p.start_city }} → {{ p.end_city }}</p><div class="ds-card-bottom"><strong>₹{{ p.default_quote.per_person|floatformat:0 }}<small>estimated / person · 2 travellers</small></strong><a href="{% url 'package_detail' p.slug %}">Plan this trip ↗</a></div></div></article>{% empty %}<p class="ds-empty">No packages are published for this selection yet.</p>{% endfor %}
+ </div>
+</section>
+{% endblock %}

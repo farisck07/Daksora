@@ -1,0 +1,289 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile - Daksora{% endblock %}
+
+{% block content %}
+
+<style>
+.profile-wrapper{
+    min-height:75vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:45px 16px;
+    background:#f5f4ef;
+}
+
+.profile-card{
+    width:100%;
+    max-width:620px;
+    background:#ffffff;
+    border-radius:30px;
+    padding:34px;
+    box-shadow:0 24px 70px rgba(15,23,42,.10);
+    border:1px solid #d8ebe7;
+}
+
+.profile-header{
+    background:linear-gradient(135deg,#063f37,#0f6f87);
+    color:white;
+    border-radius:26px;
+    padding:32px;
+    margin-bottom:26px;
+    text-align:center;
+}
+
+.profile-avatar{
+    width:82px;
+    height:82px;
+    border-radius:24px;
+    background:linear-gradient(135deg,#d4af37,#f3d27a);
+    color:#063f37;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:34px;
+    margin:0 auto 16px;
+}
+
+.profile-header h2{
+    margin:0 0 8px;
+    font-size:34px;
+    font-family:'Marcellus',serif;
+}
+
+.profile-header p{
+    margin:0;
+    color:#dceff1;
+}
+
+.profile-item{
+    background:#f8fffe;
+    padding:16px 18px;
+    border-radius:18px;
+    margin-bottom:14px;
+    border:1px solid #d8ebe7;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+}
+
+.profile-item-left span{
+    display:block;
+    font-size:13px;
+    color:#64748b;
+    margin-bottom:5px;
+    font-weight:700;
+}
+
+.profile-item-left strong{
+    font-size:16px;
+    color:#073f37;
+    word-break:break-word;
+}
+
+.verified-badge,
+.not-verified-badge{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    padding:9px 13px;
+    border-radius:12px;
+    font-size:13px;
+    font-weight:800;
+    white-space:nowrap;
+}
+
+.verified-badge{
+    background:#ecfdf5;
+    color:#059669;
+}
+
+.not-verified-badge{
+    background:#fff7ed;
+    color:#c2410c;
+}
+
+.verify-link{
+    padding:10px 14px;
+    border-radius:13px;
+    background:linear-gradient(135deg,#0f766e,#064e4e);
+    color:white;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:800;
+    white-space:nowrap;
+}
+
+.profile-buttons{
+    display:flex;
+    gap:12px;
+    margin-top:24px;
+}
+
+.profile-buttons a{
+    flex:1;
+    text-align:center;
+    text-decoration:none;
+    padding:14px;
+    border-radius:15px;
+    color:white;
+    font-weight:800;
+}
+
+.edit-btn{
+    background:linear-gradient(135deg,#0f766e,#064e4e);
+}
+
+.password-btn{
+    background:#334155;
+}
+
+body.dark-theme .profile-wrapper{
+    background:#071f1b !important;
+}
+
+body.dark-theme .profile-card,
+body.dark-theme .profile-item{
+    background:#0b2b25 !important;
+    border-color:rgba(243,210,122,.18) !important;
+}
+
+body.dark-theme .profile-item-left strong{
+    color:#ffffff !important;
+}
+
+body.dark-theme .profile-item-left span{
+    color:#d1d5db !important;
+}
+
+@media(max-width:700px){
+    .profile-card{
+        padding:22px;
+        border-radius:26px;
+    }
+
+    .profile-header{
+        padding:26px;
+    }
+
+    .profile-header h2{
+        font-size:28px;
+    }
+
+    .profile-item{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .verify-link,
+    .verified-badge,
+    .not-verified-badge{
+        width:100%;
+        justify-content:center;
+        text-align:center;
+    }
+
+    .profile-buttons{
+        flex-direction:column;
+    }
+}
+</style>
+
+<div class="profile-wrapper">
+
+    <div class="profile-card">
+
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+
+            <h2>My Profile</h2>
+            <p>Manage your personal information and verification status</p>
+        </div>
+
+        <div class="profile-item">
+            <div class="profile-item-left">
+                <span>Username</span>
+                <strong>{{ user.username }}</strong>
+            </div>
+        </div>
+
+        <div class="profile-item">
+            <div class="profile-item-left">
+                <span>Email</span>
+                <strong>{{ user.email }}</strong>
+            </div>
+
+            {% if user.profile.email_verified %}
+                <div class="verified-badge">
+                    <i class="fas fa-circle-check"></i>
+                    Verified
+                </div>
+            {% else %}
+                <form method="post" action="{% url 'send_email_otp' %}">{% csrf_token %}<button type="submit" class="verify-link">
+                    Verify Email
+                </button></form>
+            {% endif %}
+        </div>
+
+        <div class="profile-item">
+            <div class="profile-item-left">
+                <span>First Name</span>
+                <strong>{{ user.first_name|default:"Not added" }}</strong>
+            </div>
+        </div>
+
+        <div class="profile-item">
+            <div class="profile-item-left">
+                <span>Last Name</span>
+                <strong>{{ user.last_name|default:"Not added" }}</strong>
+            </div>
+        </div>
+
+        <div class="profile-item">
+            <div class="profile-item-left">
+                <span>Phone Number</span>
+                <strong>
+                    {% if user.profile.phone %}
+                        {{ user.profile.country_code }} {{ user.profile.phone }}
+                    {% else %}
+                        Not added
+                    {% endif %}
+                </strong>
+            </div>
+
+            {% if user.profile.phone_verified %}
+                <div class="verified-badge">
+                    <i class="fas fa-circle-check"></i>
+                    Verified
+                </div>
+            {% elif user.profile.phone %}
+                <form method="post" action="{% url 'send_phone_otp' %}">{% csrf_token %}<button type="submit" class="verify-link">
+                    Verify Phone
+                </button></form>
+            {% else %}
+                <div class="not-verified-badge">
+                    <i class="fas fa-circle-exclamation"></i>
+                    Add phone first
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="profile-buttons">
+            <a href="{% url 'edit_profile' %}" class="edit-btn">
+                Edit Profile
+            </a>
+
+            <a href="{% url 'change_password' %}" class="password-btn">
+                Change Password
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
